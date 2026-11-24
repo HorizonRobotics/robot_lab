@@ -12,6 +12,8 @@ Together with Horizon's computing platform, we wish to empower the future of rob
 News
 --------------------
 
+* `[2026.11] HoloBrain V0.5 released! <../holobrain-0.5/>`__
+
 * [2026.02] HoloBrain V0.0 released!
 
 * [2025.11] 3 papers accepted to AAAI26
@@ -87,6 +89,10 @@ HoloBrain
           :target: _static/projects/holobrain/logo.png
 
      - **HoloBrain** is a foundation model for general embodied manipulation
+
+- **HoloBrain-0.5**: Continuous and discrete vision-language-action models for manipulation across robot embodiments.
+
+  `Webpage <../holobrain-0.5/>`__ | `Technical Report <../holobrain-0.5/assets/paper.pdf>`__ | `Code <https://github.com/HorizonRobotics/HoloBrain>`__ | `Model <https://huggingface.co/HorizonRobotics/HoloBrain_v0.5>`__
 
 - **HoloBrain-0**: A foundation model for general embodied manipulation
 
