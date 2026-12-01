@@ -207,3 +207,14 @@ th,td{border-color:#e3e3e8}
 
 
 #demos .demo-selector .demo-group{display:block;max-width:none;margin-inline:0}#demos .demo-selector .tile[aria-pressed=true]{background:#edf5ff;border-color:#a9cdf2}#demos .demo-selector .tile[aria-pressed=true] img{outline:none}
+
+
+.hero{min-height:0;padding:32px 0 40px;gap:0}
+.hero .intro h1{font-size:clamp(3.1rem,6.8vw,6rem);margin-bottom:16px}
+.hero .subtitle{font-size:clamp(1.6rem,2.8vw,2.5rem)}
+.hero .description{max-width:800px;font-size:1.06rem;line-height:1.6;margin:18px auto 24px}
+.hero .hero-links .button{font-size:.9rem;padding:10px 18px}
+.hero .hero-simulation{width:min(100%,720px);margin:28px auto 0}
+.hero .hero-simulation video{display:block;width:100%;height:auto;aspect-ratio:2102/1080;object-fit:contain;background:#fff;border-radius:8px}
+@media(max-width:540px){.hero{padding:28px 0 32px}.hero .intro h1{font-size:clamp(3rem,12vw,4rem)}.hero .description{font-size:.98rem;margin:18px auto 22px}.hero .hero-simulation{margin-top:24px}}
+

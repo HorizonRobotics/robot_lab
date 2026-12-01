@@ -7,20 +7,20 @@ const clips = [
   ['lajitong_01', 'Waste disposal', '0:10', 'gallery-sparse'],
   ['rally_50_70', 'Table tennis', '0:20', 'gallery-sparse']
 ];
-const player = document.querySelector('video');
+const player = document.querySelector('#demos #viewer video');
 for (const [file, title, duration, group] of clips) {
   const tile = document.createElement('button');
   tile.className = 'tile';
   tile.type = 'button';
   tile.setAttribute('aria-pressed', String(file === 'rally_50_70'));
   tile.innerHTML = '<img alt=""><strong></strong><small></small>';
-  tile.querySelector('img').src = 'assets/' + file + '.jpg';
+  tile.querySelector('img').src = 'assets/' + file + '.jpg?v=bgblur-20261130-1';
   tile.querySelector('strong').textContent = title;
   tile.querySelector('small').textContent = duration;
   tile.addEventListener('click', () => {
     for (const item of document.querySelectorAll('#demos .tile')) item.setAttribute('aria-pressed', String(item === tile));
-    player.poster = 'assets/' + file + '.jpg';
-    player.src = 'assets/' + file + '.mp4';
+    player.poster = 'assets/' + file + '.jpg?v=bgblur-20261130-1';
+    player.src = 'assets/' + file + '.mp4?v=bgblur-20261130-1';
     player.setAttribute('aria-label', title);
     player.play().catch(() => {});
     if (player.getBoundingClientRect().top < 0) player.scrollIntoView({block:'center'});
