@@ -3,12 +3,12 @@
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
 </head>
-<body><header><nav><a class="brand" href="#top">Horizon Robotics</a><div><a href="#demos">Demonstrations</a><a href="#method">Method</a><a href="#experiments">Experiments</a><a aria-disabled="true">Citation</a></div></nav></header>
+<body><header><nav><a class="brand" href="#top">Horizon Robotics</a><div><a href="#demos">Demonstrations</a><a href="#method">Method</a><a href="#experiments">Experiments</a><a href="#citation">Citation</a></div></nav></header>
 <main id="top"><section class="hero"><div class="intro"><h1>HoloMotion-2</h1>
 <p class="subtitle">Whole-body control from sparse goals.</p>
 <p class="description">Distilled into a mixture-of-experts flow policy and post-trained in closed loop with a differentiable world model, it turns sparse goals into physically grounded humanoid motion.</p>
 <div class="hero-links">
-<a class="button" href="assets/technical-report.pdf?v=9e3635b9fd22">Technical report <span aria-hidden="true">↗</span></a>
+<a class="button" href="https://arxiv.org/pdf/2611.41643">Technical report <span aria-hidden="true">↗</span></a>
 <a class="button button-secondary" href="https://huggingface.co/HorizonRobotics" target="_blank" rel="noopener">Model <span aria-hidden="true">↗</span></a>
 <a class="button button-secondary" href="https://github.com/HorizonRobotics/HoloMotion" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
 </div></div>
@@ -59,4 +59,18 @@
 <p class="chart-note">Local and Global measure keypoint position errors. XY and Yaw measure root tracking. Arrival is the command-level target arrival rate. All results use the report’s HumanTracker protocol.</p>
 </article>
 </div>
-</section></main></body></html>
+</section><section id="citation" aria-labelledby="citation-title">
+<div class="sectionhead"><h2 id="citation-title">Citation</h2></div>
+<p><a href="https://arxiv.org/abs/2611.41643" target="_blank" rel="noopener">arXiv:2611.41643 <span aria-hidden="true">↗</span></a></p>
+<pre class="citation-bibtex"><code>@techreport{liu2026holomotion2technicalreport,
+  title = {HoloMotion-2 Technical Report},
+  author = {Liu Liu and Xihan Ma and Lulu Cao and Xuyuan Miao and Bo Zhang and Zhengchen Wu and Min Du and Kaihui Wang and Yucheng Wang and Zhizhong Su},
+  institution = {Horizon Robotics},
+  year = {2026},
+  eprint = {2611.41643},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2611.41643}
+}</code></pre>
+</section>
+</main></body></html>

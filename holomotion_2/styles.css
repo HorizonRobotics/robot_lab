@@ -218,3 +218,12 @@ th,td{border-color:#e3e3e8}
 .hero .hero-simulation video{display:block;width:100%;height:auto;aspect-ratio:2102/1080;object-fit:contain;background:#fff;border-radius:8px}
 @media(max-width:540px){.hero{padding:28px 0 32px}.hero .intro h1{font-size:clamp(3rem,12vw,4rem)}.hero .description{font-size:.98rem;margin:18px auto 22px}.hero .hero-simulation{margin-top:24px}}
 
+
+/* Citation */
+#citation{scroll-margin-top:24px}
+#citation>p{margin:0 0 18px}
+#citation>p a{color:var(--blue);text-decoration:none}
+#citation>p a:hover{text-decoration:underline}
+.citation-bibtex{margin:0;padding:22px 24px;background:var(--band);border:1px solid var(--hair);border-radius:8px;overflow-x:auto;color:var(--ink);font-size:.84rem;line-height:1.65;tab-size:2}
+.citation-bibtex code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+@media(max-width:540px){.citation-bibtex{padding:16px;font-size:.75rem}}
