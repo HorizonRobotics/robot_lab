@@ -16,7 +16,7 @@ for (const link of document.querySelectorAll("[data-figure]")) {
     event.preventDefault();
     const method = link.dataset.figure === "method";
     dialog.querySelector("h2").textContent = method ? "Figure 2 · LoFT architecture" : "Figure 1 · Reconstruction and benchmarks";
-    detail.alt = method ? "Architecture of the LoFT visual and camera refinement loops." : "The street reconstruction, four input frames and radar plots comparing depth, pose and trajectory accuracy on three benchmarks.";
+    detail.alt = link.closest("figure").querySelector("img").alt;
     detail.src = link.href;
     setZoom(false);
     dialog.showModal();

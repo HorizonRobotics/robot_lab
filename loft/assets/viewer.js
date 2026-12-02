@@ -34,7 +34,7 @@ export const mountViewer = (() => {
         </aside>
       </div>
       <div class="lv-transport player-toolbar" role="group" aria-label="Point cloud playback">
-        <button class="lv-play player-button player-play" type="button" title="Play sequence" aria-label="Play sequence" disabled>Play</button>
+        <button class="lv-play player-button player-icon-button player-play" type="button" title="Play sequence" aria-label="Play sequence" disabled>${icon('play')}</button>
         <input class="lv-timeline player-seek" type="range" min="0" max="1" step="1" value="0" aria-label="Frame" disabled>
         <span class="lv-counter player-label" aria-label="Frame count">— / —</span>
         <div class="lv-scenes player-switcher" role="group" aria-label="Point cloud scenes" hidden>
@@ -92,7 +92,7 @@ export const mountViewer = (() => {
     function setPlaying(value) {
       playing = value;
       clearTimeout(timer);
-      play.textContent = value ? 'Pause' : 'Play';
+      play.querySelector('use').setAttribute('href', value ? '#pause' : '#play');
       play.title = value ? 'Pause sequence' : 'Play sequence';
       play.setAttribute('aria-label', play.title);
       updateFrameWindow(value);

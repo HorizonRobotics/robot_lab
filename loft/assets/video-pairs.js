@@ -23,6 +23,12 @@
     status.hidden = !text;
   }
 
+  function showPlaybackAction(icon, label) {
+    play.querySelector("use").setAttribute("href", "#" + icon);
+    play.setAttribute("aria-label", label);
+    play.title = label;
+  }
+
   function duration() {
     const length = Math.min(input.duration, point.duration);
     return Number.isFinite(length) ? length : 0;
@@ -46,7 +52,7 @@
     playing = false;
     revision++;
     videos.forEach(video => video.pause());
-    play.textContent = "Play";
+    showPlaybackAction("play", "Play videos");
   }
 
   function setTime(seconds) {
@@ -60,7 +66,7 @@
     pause();
     failed = true;
     seek.disabled = true;
-    play.textContent = "Retry";
+    showPlaybackAction("reset-view", "Retry videos");
     message("The video pair could not be played. Retry to reload both videos.");
   }
 
@@ -130,7 +136,7 @@
     if (playing) { pause(); return; }
     if (duration() && input.currentTime >= duration() - 0.03) setTime(0);
     playing = true;
-    play.textContent = "Pause";
+    showPlaybackAction("pause", "Pause videos");
     playBoth();
   });
   seek.addEventListener("input", () => setTime(Number(seek.value)));
