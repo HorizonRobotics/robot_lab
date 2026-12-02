@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1929">
+  <meta name="description" content="HoloMotion-1.5 trains a 0.4B sparse MoE Transformer for humanoid motion tracking on 10,000+ hours of data within 100 GPU-hours.">
+  <meta property="og:title" content="HoloMotion-1.5 · Horizon Robotics">
+  <meta property="og:description" content="A 0.4B humanoid tracker trained on 10,000+ hours of motion data within 100 GPU-hours.">
+  <meta property="og:image" content="https://horizonrobotics.github.io/robot_lab/holomotion_1_5/assets/film-poster.jpg">
+  <link rel="canonical" href="https://horizonrobotics.github.io/robot_lab/holomotion_1_5/">
+  <link rel="icon" type="image/png" href="assets/holomotion-mark.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+  <title>HoloMotion-1.5 · Horizon Robotics</title>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="../">Horizon Robotics</a>
+      <div class="nav-links">
+        <a href="#method">Method</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a class="nav-paper" href="https://arxiv.org/abs/2611.39976">Paper ↗</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="project-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1 id="project-title">
+            <img class="project-mark" src="assets/holomotion-mark.png" width="310" height="333" alt="">
+            <span>HoloMotion<span class="project-version">-1.5</span></span>
+          </h1>
+          <p class="hero-tagline paper-title">Training a 0.4B MoE Transformer for Humanoid Motion Tracking on 10,000+ Hours of Data within 100 GPU-Hours</p>
+          <div class="actions">
+            <a class="button primary" href="https://arxiv.org/abs/2611.39976">Paper <span aria-hidden="true">↗</span></a>
+            <a class="button" href="https://github.com/HorizonRobotics/HoloMotion">Code <span aria-hidden="true">↗</span></a>
+            <a class="button" href="https://huggingface.co/HorizonRobotics/HoloMotion_models/tree/main/HoloMotion_motion_tracking_model_v1.5.0">Model <span aria-hidden="true">↗</span></a>
+            <button type="button" class="button preview-button" id="open-demo" aria-haspopup="dialog" aria-controls="browser-demo">Demo <span aria-hidden="true">▶</span></button>
+          </div>
+          <p class="authors">Yucheng Wang, Min Du, Liu Liu, Zhizhong Su</p>
+        </div>
+        <dialog class="hero-demo" id="browser-demo" aria-labelledby="demo-title">
+          <header class="demo-header">
+            <h2 id="demo-title">G1 motion tracking</h2>
+            <button type="button" id="close-demo" aria-label="Close demo" autofocus>×</button>
+          </header>
+          <div class="demo">
+            <nav class="demo-library" aria-label="Reference motions">
+              <h2>Motion library</h2>
+              <div id="demo-clips"></div>
+            </nav>
+            <div class="demo-stage">
+              <div class="demo-viewport">
+                <canvas id="demo-view" width="960" height="520" aria-label="Unitree G1 tracking simulation" tabindex="0" hidden></canvas>
+                <div id="demo-intro">
+                  <h3>See the tracker in motion</h3>
+                  <p>Run the shared generalist on a Unitree G1 in MuJoCo.</p>
+                  <button id="load-demo" type="button">Load browser demo</button>
+                </div>
+              </div>
+              <div id="demo-controls" hidden>
+                <button id="demo-toggle" type="button">Play</button>
+                <button id="demo-reset" type="button">Reset</button>
+                <label><input id="demo-reference" type="checkbox"> Show reference</label>
+                <output id="demo-time" aria-label="Simulation time">0.0 s</output>
+              </div>
+              <p id="demo-status" role="status" hidden></p>
+              <details id="demo-import" hidden>
+                <summary>Use your own G1 motion</summary>
+                <form id="demo-import-form">
+                  <label>G1 HDF5 <input id="demo-file" type="file" accept=".h5,.hdf5" required></label>
+                  <div class="demo-file-options">
+                    <label>Clip <input id="demo-file-index" type="number" value="1" min="1" step="1" required></label>
+                    <label>Start (s) <input id="demo-file-start" type="number" value="0" min="0" step=".02" required></label>
+                    <button type="submit">Load motion</button>
+                  </div>
+                  <p>50 Hz G1 references · Up to 10 seconds per run · Files stay on your device.</p>
+                  <p><a href="https://github.com/HorizonRobotics/HoloMotion/blob/master/docs/motion_retargeting.md#build-robot-training-h5">Convert with HoloRetarget ↗</a></p>
+                </form>
+              </details>
+            </div>
+          </div>
+          <p class="demo-footnote">To reduce download size and memory use, this demo runs the Stage 1 generalist, which scored 89.84% on held-out HumanTracker. The benchmark tables report results for the full MoE model with residual specialists.</p>
+        </dialog>
+        <dl class="hero-metrics" aria-label="Model and training scale">
+          <div><dt>0.4B</dt><dd>Model parameters</dd></div>
+          <div><dt>10,000+</dt><dd>Hours of motion data</dd></div>
+          <div><dt>83</dt><dd>Active GPU-hours</dd></div>
+          <div><dt>&lt;1%</dt><dd>Of HoloMotion-1 GPU time</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="videos" class="film-section" aria-labelledby="film-title">
+      <figure class="wrap section film">
+        <figcaption class="section-heading">
+          <h2 id="film-title">HoloMotion-1.5 in 60 seconds</h2>
+          <p>See how seven motion libraries become robot references, how a shared generalist and parallel specialists learn to track them, and how the resulting controller performs on HumanTracker and MotionChallenge.</p>
+        </figcaption>
+        <video controls playsinline preload="none" width="1920" height="1080" poster="assets/film-poster.jpg" aria-labelledby="film-title">
+          <source src="assets/holomotion-1-5.mp4" type="video/mp4">
+        </video>
+      </figure>
+    </section>
+
+    <section id="data" class="wrap section" aria-labelledby="data-title">
+      <div class="training-data">
+        <div class="section-heading">
+          <h2 id="data-title">10,103.5 hours of motion</h2>
+          <p>Seven motion libraries bring together motion capture, web video, and in-house teleoperation. HoloSMPL standardizes human motion, and HoloRetarget converts it to 50 Hz G1 references. For LAFAN1 and BONES-SEED, we use the published G1 trajectories.</p>
+          <p class="data-source"><a href="https://arxiv.org/abs/2611.39976">Training catalog in the technical report ↗</a></p>
+        </div>
+        <table class="catalog-table" aria-label="Training motion catalog">
+          <thead><tr><th scope="col">Motion library</th><th scope="col">Source</th><th scope="col">Hours</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">OmniHuMo</th><td>Web video</td><td>6,826.9</td></tr>
+            <tr><th scope="row">MotionMillion</th><td>Video and archives</td><td>1,831.9</td></tr>
+            <tr><th scope="row">ChingMu</th><td>Optical capture</td><td>1,113.3</td></tr>
+            <tr><th scope="row">BONES-SEED</th><td>Multiview capture</td><td>263.2</td></tr>
+            <tr><th scope="row">AMASS</th><td>Motion capture</td><td>56.4</td></tr>
+            <tr><th scope="row">Teleoperation</th><td>PICO and Noitom</td><td>9.3</td></tr>
+            <tr><th scope="row">LAFAN1</th><td>Optical capture</td><td>2.5</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="2">Total</th><td>10,103.5</td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section id="method" class="wrap section">
+      <div class="section-heading">
+        <h2>Learn once. Specialize in parallel.</h2>
+        <p>The shared generalist learns tracking across motion sources. Residual specialists learn the corrections for smaller groups, and a global router decides which corrections to apply.</p>
+      </div>
+      <div class="method-diagram">
+        <h3 class="diagram-heading">Stagewise training</h3>
+        <ol class="stages">
+          <li>
+            <h4><span class="step-no">1</span> Shared generalist</h4>
+            <ol class="stage-flow">
+              <li>Stream references from six libraries</li>
+              <li>Simulate and replay motions</li>
+              <li>Train one shared generalist</li>
+            </ol>
+            <p class="stage-note">Freeze and reuse it in Stages 2 and 3.</p>
+            <p class="stage-foot">16 active GPU-hours</p>
+          </li>
+          <li>
+            <h4><span class="step-no">2</span> Residual specialists</h4>
+            <ol class="stage-flow stage-flow-parallel">
+              <li>Partition seven libraries into 32 groups</li>
+              <li class="parallel-groups">
+                <svg viewBox="0 0 300 94" role="img" aria-label="Groups 1 through 32 train in parallel" xmlns="http://www.w3.org/2000/svg">
+                  <defs><marker id="parallel-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6z" fill="#488c81"/></marker></defs>
+                  <g class="parallel-branches">
+                    <path d="M150 1V17H48V32"/><path d="M150 17V32"/><path d="M150 17H252V32"/>
+                    <path d="M48 58V76H150"/><path d="M252 58V76H150"/><path d="M150 58V93"/>
+                  </g>
+                  <g class="parallel-lanes">
+                    <rect x="9" y="32" width="78" height="26" rx="5"/><text x="48" y="49">Group 01</text>
+                    <rect x="111" y="32" width="78" height="26" rx="5"/><text x="150" y="49">Group 02</text>
+                    <text x="201" y="47">…</text>
+                    <rect x="213" y="32" width="78" height="26" rx="5"/><text x="252" y="49">Group 32</text>
+                  </g>
+                </svg>
+              </li>
+              <li>Learn residuals in parallel</li>
+            </ol>
+            <p class="stage-note">32 specialists and a local router per group.</p>
+            <p class="stage-foot">32 groups × 2 active GPU-hours</p>
+          </li>
+          <li>
+            <h4><span class="step-no">3</span> Global routing and gating</h4>
+            <ol class="stage-flow">
+              <li>Combine specialists and distill local routers</li>
+              <li>Anneal the global router to Top-2</li>
+              <li>Freeze the router and fit the residual gate</li>
+            </ol>
+            <p class="stage-note">All 1,024 specialists stay frozen.</p>
+            <p class="stage-foot">3 active GPU-hours</p>
+          </li>
+        </ol>
+
+        <figure class="inference-diagram">
+          <figcaption>
+            <h3 class="diagram-heading">Sparse Transformer at inference</h3>
+            <p>Each control step uses the shared generalist and two routed specialists.</p>
+          </figcaption>
+          <svg class="diagram-definitions" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="inference-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <path d="M0 0 7 3.5 0 7z" fill="#526984"/>
+              </marker>
+              <g id="inference-reference" class="diagram-node">
+                <rect width="150" height="48" rx="9"/><text x="75" y="29">Reference motion</text>
+              </g>
+              <g id="inference-sensors" class="diagram-node">
+                <rect width="150" height="48" rx="9"/><text x="75" y="29">Robot proprioception</text>
+              </g>
+              <g id="inference-features" class="diagram-node diagram-route">
+                <rect width="150" height="48" rx="9"/><text x="75" y="29">Reference features</text>
+              </g>
+              <g id="inference-router" class="diagram-node diagram-route">
+                <rect width="180" height="48" rx="9"/><text x="90" y="20">Reference-only router</text><text class="diagram-meta" x="90" y="37">Top-2 indices and weights</text>
+              </g>
+              <g id="inference-gate" class="diagram-node diagram-gate">
+                <rect width="160" height="48" rx="9"/><text x="80" y="20">Residual gate</text><text class="diagram-meta" x="80" y="37">Correction strength</text>
+              </g>
+              <g id="inference-transformer" class="diagram-node diagram-policy">
+                <rect width="166" height="48" rx="9"/><text x="83" y="20">Causal self-attention</text><text class="diagram-meta" x="83" y="37">Observation history</text>
+              </g>
+              <g id="inference-specialists" class="diagram-node diagram-route">
+                <rect width="180" height="48" rx="9"/><text x="90" y="20">Residual specialists</text><text class="diagram-meta" x="90" y="37">Weighted mixture</text>
+              </g>
+              <g id="inference-generalist" class="diagram-node diagram-policy">
+                <rect width="180" height="48" rx="9"/><text x="90" y="29">Shared generalist</text>
+              </g>
+              <g id="inference-action" class="diagram-node">
+                <rect width="158" height="48" rx="9"/><text x="79" y="20">Action head</text><text class="diagram-meta" x="79" y="37">Joint targets</text>
+              </g>
+              <g id="inference-multiply" class="diagram-operation">
+                <circle r="13"/><text y="6">×</text>
+              </g>
+              <g id="inference-add" class="diagram-operation">
+                <circle r="13"/><text y="6">+</text>
+              </g>
+            </defs>
+          </svg>
+          <div role="img" aria-label="Reference motion drives the router and gate and joins robot proprioception in the Transformer observation history. The router selects and weights two residual specialists. The gate scales their mixture before it is added to the shared generalist output and passed to the action head.">
+            <svg class="inference-wide" viewBox="0 0 1066 238" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <g class="diagram-wires">
+                <path d="M160 52H190"/><path d="M340 52H386"/><path d="M265 28V12H720V28"/>
+                <path d="M174 52V154H190"/><path d="M160 166H190"/>
+                <path d="M356 166H372V134H386"/><path d="M372 166V206H386"/>
+                <path d="M476 76V110"/><path d="M566 134H707"/><path d="M720 76V121"/>
+                <path d="M733 134H862V165"/><path d="M566 206H862V191"/><path d="M875 178H898"/>
+              </g>
+              <use href="#inference-reference" x="10" y="28"/><use href="#inference-sensors" x="10" y="142"/>
+              <use href="#inference-features" x="190" y="28"/><use href="#inference-transformer" x="190" y="142"/>
+              <use href="#inference-router" x="386" y="28"/><use href="#inference-specialists" x="386" y="110"/>
+              <use href="#inference-generalist" x="386" y="182"/><use href="#inference-gate" x="640" y="28"/>
+              <use href="#inference-multiply" x="720" y="134"/><use href="#inference-add" x="862" y="178"/>
+              <use href="#inference-action" x="898" y="154"/>
+            </svg>
+            <svg class="inference-narrow" viewBox="0 0 400 518" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <g class="diagram-wires">
+                <path d="M82 58V92"/><path d="M157 34H181V105H205"/><path d="M288 58V92"/>
+                <path d="M82 140V170"/><path d="M7 116H2V289H7"/>
+                <path d="M187 194H196V212H205"/><path d="M289 140V188"/>
+                <path d="M371 116H392V372H385"/>
+                <path d="M287 236V277"/><path d="M167 289H274"/>
+                <path d="M287 303V318H193V432H274"/><path d="M287 396V419"/><path d="M287 445V466"/>
+              </g>
+              <use href="#inference-reference" x="7" y="10"/><use href="#inference-sensors" x="213" y="10"/>
+              <use href="#inference-features" x="7" y="92"/><use href="#inference-transformer" x="205" y="92"/>
+              <use href="#inference-router" x="7" y="170"/><use href="#inference-specialists" x="205" y="188"/>
+              <use href="#inference-generalist" x="205" y="348"/><use href="#inference-gate" x="7" y="265"/>
+              <use href="#inference-multiply" x="287" y="290"/><use href="#inference-add" x="287" y="432"/>
+              <use href="#inference-action" x="208" y="466"/>
+            </svg>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="benchmarks" class="wrap section">
+      <div class="section-heading">
+        <h2>How HoloMotion-1.5 compares</h2>
+        <p>HumanTracker measures success on unseen motions and compares policies without global pose inputs. On MotionChallenge, LAFAN1 and BONES-SEED measure 3D body keypoint error across the full motion after removing the horizontal pelvis offset.</p>
+      </div>
+      <div id="benchmark-comparisons" class="comparisons" aria-label="Published method comparisons"></div>
+      <p class="benchmark-links"><a href="https://github.com/GalaxyGeneralRobotics/HumanTracker">HumanTracker ↗</a><a href="https://motionchallenge-project.github.io/motionchallenge/">MotionChallenge ↗</a></p>
+    </section>
+
+    <section id="citation" class="wrap section citation">
+      <h2>Citation</h2>
+      <div class="cite-box">
+        <button id="copy-citation" type="button" hidden>Copy BibTeX</button>
+        <pre id="bibtex"><code>@misc{wang2026holomotion15,
+  title = {{HoloMotion-1.5}: Training a 0.4B MoE Transformer for Humanoid Motion Tracking on 10,000+ Hours of Data within 100 GPU-Hours},
+  author = {Yucheng Wang and Min Du and Liu Liu and Zhizhong Su},
+  year = {2026},
+  eprint = {2611.39976},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2611.39976}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><a href="../">Horizon Robotics</a><a href="../holomotion/">HoloMotion-1</a><a href="../holomotion_2/">HoloMotion-2</a></div></footer>
+</body>
+</html>
