@@ -381,6 +381,7 @@ export function createRenderer(canvas, onCameraMode, {overview = false} = {}) {
   },{passive:false});
   canvas.addEventListener('dblclick',reset);
   canvas.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     const key = event.key;
     if (key.toLowerCase() === 'r') { event.preventDefault(); reset(); return; }
     if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-'].includes(key)) return;

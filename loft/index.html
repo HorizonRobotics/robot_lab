@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="LoFT estimates per-frame camera poses, intrinsics, depth, and depth confidence from an ordered RGB clip.">
+  <meta name="description" content="LoFT: Looped Foundation Transformer for Video Geometry.">
   <title>LoFT — Looped Foundation Transformer for Video Geometry</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/page.css?v=bc2b453581">
+  <link rel="stylesheet" href="assets/page.css?v=11e710d7a3">
   <link rel="stylesheet" href="assets/viewer.css?v=46c9f86021">
   <script defer src="data/videos/catalog.js?v=10bf9c87ba"></script>
   <script defer src="assets/video-pairs.js?v=414bac9af7"></script>
-  <script defer src="assets/page.js?v=6258395f66"></script>
+  <script defer src="assets/page.js?v=edcc0f926c"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -26,6 +26,7 @@
     <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-13-3 20"/></symbol>
     <symbol id="model" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
   </svg>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
@@ -39,25 +40,33 @@
   <main id="main">
     <section class="wrap hero" id="top" aria-labelledby="project-title">
       <div class="intro">
-        <div class="project-info">
-          <div class="hero-heading">
-            <div><p class="kicker"><span></span>Video geometry</p><h1 id="project-title">LoFT</h1></div>
-            <p class="paper-title">Looped Foundation Transformer for Video Geometry</p>
-          </div>
-          <div class="resource-row" role="group" aria-labelledby="resource-status">
-            <span id="resource-status">Coming soon</span>
-            <ul class="resource-list">
-              <li><svg class="icon" aria-hidden="true"><use href="#doc"/></svg>Paper</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#code"/></svg>Code</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#model"/></svg>Hugging Face</li>
-            </ul>
-          </div>
+        <div class="hero-heading">
+          <h1 id="project-title"><img src="assets/mark.svg" width="68" height="68" alt="">LoFT</h1>
+          <p class="paper-title"><span>Looped Foundation Transformer</span> <span>for Video Geometry</span></p>
         </div>
-        <div class="hero-description">
-          <p class="summary">LoFT estimates per-frame camera poses, intrinsics, depth, and depth confidence from an ordered RGB clip.</p>
-          <div class="actions">
-            <a class="primary" href="#method">Explore method <svg class="icon"><use href="#down"/></svg></a>
-            <a class="text-action" href="#demo"><svg class="icon"><use href="#play"/></svg>Demo viewer</a>
+        <div class="paper-authors">
+          <ul class="author-list" aria-label="Authors">
+            <li>Zequn Chen<sup>1,*</sup></li>
+            <li>Zhengyu Zou<sup>1,*</sup></li>
+            <li>Xiangyu Sun<sup>1,*</sup></li>
+            <li>Liu Liu<sup>1</sup></li>
+            <li>Dingwen Zhang<sup>2</sup></li>
+            <li>Zhizhong Su<sup>1</sup></li>
+          </ul>
+          <ul class="affiliation-list" aria-label="Affiliations">
+            <li><sup>1</sup> Horizon Robotics</li>
+            <li><sup>2</sup> IAI, Hefei Comprehensive National Science Center</li>
+          </ul>
+          <p class="author-note"><span class="contribution-mark">*</span> Equal contribution.</p>
+        </div>
+        <div class="hero-links">
+          <div class="resource-row" role="group" aria-label="Project resources">
+            <ul class="resource-list">
+              <li><a class="resource-paper" href="loft.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#doc"/></svg>Paper</a></li>
+              <li><a href="https://github.com/HorizonRobotics/LoFT" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#code"/></svg>Code</a></li>
+              <li><span class="resource-disabled" role="link" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#model"/></svg>Hugging Face</span></li>
+              <li><a href="#demo"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Demo</a></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -83,19 +92,19 @@
     </section>
     <section class="wrap paper-overview" id="overview" aria-labelledby="abstract-title">
       <figure class="paper-teaser">
-        <a href="assets/figures/teaser.webp?v=ac99cf52d7" data-figure="teaser" aria-label="Enlarge the teaser figure">
-          <img src="assets/figures/teaser.webp?v=ac99cf52d7" width="2600" height="1482" alt="A street point cloud, four sampled RGB frames, and radar plots comparing LoFT (default), LoFT (adaptive), and four baselines on three benchmarks." loading="lazy">
+        <a href="assets/figures/teaser.webp?v=5b59485d31" data-figure="teaser" aria-label="Enlarge the teaser figure">
+          <img src="assets/figures/teaser.webp?v=5b59485d31" width="2600" height="1482" alt="A street point cloud, four sampled RGB frames, and radar plots comparing LoFT (default), LoFT (adaptive), and four baselines on three benchmarks." loading="lazy">
         </a>
         <figcaption>
-          <div><b class="figure-num">Fig. 1</b> <strong>LoFT</strong> reconstructs the street scene from RGB video (sampled frames at bottom right). Radar plots compare LoFT (default), using the fixed inference configuration, and LoFT (adaptive), which adjusts inference according to input sequence length, with baseline methods. Larger radii indicate better performance. SpatialBench<sup>†</sup> denotes the continuous subset of SpatialBench, and VGGT-Ω<sup>*</sup> (Wang et al., 2026) denotes the officially retrained version.</div>
-          <a class="figure-link" href="assets/figures/teaser.webp?v=ac99cf52d7" data-figure="teaser">Enlarge figure <svg class="icon"><use href="#expand"/></svg></a>
+          <div><b class="figure-num">Fig. 1</b> <strong>LoFT</strong> reconstructs a street scene from RGB video (sampled frames at bottom right). Radar plots compare LoFT (default, <span class="math-inline"><math aria-label="a subscript 0 equals 1"><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></math>)</span> and LoFT (adaptive, length-dependent <span class="math-inline"><math aria-label="a subscript 0"><msub><mi>a</mi><mn>0</mn></msub></math>)</span> with four representative baselines. Each axis is normalized to the best score among the plotted methods, labeled at the outer vertex: <span class="math-inline"><math aria-label="score divided by best"><mtext>score</mtext><mo>/</mo><mtext>best</mtext></math> for <math aria-label="AUC@3"><mi mathvariant="normal">AUC@3</mi></math>,</span> <span class="math-inline"><math aria-label="AUC@30"><mi mathvariant="normal">AUC@30</mi></math>,</span> and <span class="math-inline">δ<sub>1.03</sub>;</span> <span class="math-inline"><math aria-label="best divided by score"><mtext>best</mtext><mo>/</mo><mtext>score</mtext></math> for <math aria-label="ATE"><mi mathvariant="normal">ATE</mi></math> and <math aria-label="AbsRel"><mi mathvariant="normal">AbsRel</mi></math>.</span> Rings mark 0.25, 0.50, 0.75, and 1.00; larger radii indicate better performance. SpatialBench<sup>†</sup> denotes SpatialBench Continuous, Pi3 denotes <span class="math-inline">π<sup>3</sup>,</span> and VGGT-<math aria-label="Omega star"><msup><mi mathvariant="normal">Ω</mi><mo>*</mo></msup></math> (Wang et al., 2026) denotes the officially retrained version.</div>
+          <a class="figure-link" href="assets/figures/teaser.webp?v=5b59485d31" data-figure="teaser">Enlarge figure <svg class="icon"><use href="#expand"/></svg></a>
         </figcaption>
       </figure>
       <div class="abstract">
         <h2 id="abstract-title">Abstract</h2>
         <div class="abstract-body">
-          <p>3D reconstruction has seen profound changes in data scaling and model iteration, and recent models have shown significant gains in both reconstruction accuracy and generalization. We focus on video reconstruction because a large proportion of real-world visual data, particularly data from dynamic scenes, takes the form of continuous video. We propose LoFT, a transformer with a two-loop architecture. The first loop aggregates visual features over progressively wider temporal windows, alternating these local steps with attention over the full clip to exploit the temporal continuity prior. The second loop predicts a camera pose for each frame and explicitly feeds the updated camera state back into the next feature update. Each loop reuses its own weights across iterations, allowing a single model to run at different refinement depths.</p>
-          <p>We train LoFT on a mixture of 80 public dataset sources. On the public reconstruction benchmark SpatialBench and two benchmarks we curated from both public and self-collected data (ClassicBench and VRBench), LoFT achieves strong results across depth, camera pose, and trajectory estimation, while scaling its initial local window radius with clip length at inference further suppresses long-horizon trajectory drift. We keep the model design and training pipeline as simple as possible to support a wider range of downstream extensions and preserve LoFT's potential to learn general-purpose video representations.</p>
+          <p>3D reconstruction has benefited from recent advances in architecture and training scale, yielding substantial gains in both accuracy and generalization. We focus on video reconstruction because a large proportion of real-world visual data, particularly data from dynamic scenes, takes the form of continuous video. We propose LoFT, a transformer with a two-loop architecture. The first loop aggregates visual features over progressively wider temporal windows, alternating these local steps with attention over the full clip to exploit the temporal continuity prior. The second loop predicts a camera pose and field of view for each frame and explicitly feeds the updated camera state back into the next feature update. Each loop reuses its own weights across iterations, allowing a single model to run at different refinement depths.</p>
+          <p>We train LoFT on a mixture of 80 public dataset sources. On the public reconstruction benchmark SpatialBench and two benchmarks we curated from both public and self-collected data (ClassicBench and VRBench), LoFT achieves strong results across depth, camera pose, and trajectory estimation, while scaling its initial local window radius with clip length at inference further suppresses long-horizon trajectory drift.</p>
           <div class="stats">
             <dl class="model-stats" aria-label="Model">
               <dt>Parameters</dt><dd>514.5M</dd>
@@ -115,11 +124,11 @@
         <h2 id="method-title">Two loops for video geometry.</h2>
         <figure class="method-figure">
           <a href="assets/figures/method.webp?v=6eac59936f" data-figure="method" aria-label="Enlarge architecture diagram"><img src="assets/figures/method.webp?v=6eac59936f" width="2400" height="1170" loading="lazy" alt="Input frames pass through LB1 visual aggregation and LB2 camera refinement. A depth head uses features from both loops; the depths and final cameras yield a point cloud."></a>
-          <figcaption><div><b class="figure-num">Fig. 2</b> <strong>LoFT for video geometry.</strong> Each loop reuses its own transformer block across iterations. Loop Block 1 (LB1) aggregates visual features across frames, alternating local attention over progressively wider temporal windows with full-clip attention. Loop Block 2 (LB2) predicts per-frame poses and intrinsics. Between iterations, it moves each camera state partway toward its prediction and encodes the updated state as a new camera token. A depth head combines features from both loops to predict depth and confidence once per frame. Back-projecting the depths with the final cameras yields a point cloud in the reference frame.</div><a class="figure-link" href="assets/figures/method.webp?v=6eac59936f" data-figure="method">Enlarge figure <svg class="icon"><use href="#expand"/></svg></a></figcaption>
+          <figcaption><div><b class="figure-num">Fig. 2</b> <strong>LoFT for video geometry.</strong> Each loop reuses its own transformer block across iterations. Loop Block 1 (LB1) aggregates visual features across frames, alternating local attention over progressively wider temporal windows with full-clip attention. Loop Block 2 (LB2) predicts per-frame poses and intrinsics. Between iterations, it moves each camera state partway toward its prediction and encodes the updated state as a new camera token. A dense prediction transformer (DPT) depth head combines features from both loops to predict depth and confidence once per frame. Back-projecting the depths with the final cameras yields a point cloud in the reference frame.</div><a class="figure-link" href="assets/figures/method.webp?v=6eac59936f" data-figure="method">Enlarge figure <svg class="icon"><use href="#expand"/></svg></a></figcaption>
         </figure>
         <div class="loop-pair">
-          <div><h3>Visual aggregation (LB1)</h3><p>Each of the four local attention steps is followed by full-clip attention. With the default initial radius <var>a</var><sub>0</sub>&nbsp;=&nbsp;1, the local radii are 1, 2, 4, and 8 frames. Adaptive inference selects the initial radius according to clip length using the same checkpoint.</p></div>
-          <div><h3>Camera refinement (LB2)</h3><p>Each iteration predicts an absolute pose and two fields of view for each frame. Between iterations, LB2 moves the pose partway toward its prediction in SE(3), updates both fields of view in log space, and encodes the updated state as a new camera token. The final predictions give the poses and intrinsics.</p></div>
+          <div><h3>Visual aggregation (LB1)</h3><p>Each of the four local attention steps is followed by full-clip attention. With the default initial radius <span class="math-inline"><math aria-label="a subscript 0 equals 1"><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></math>,</span> the local radii are 1, 2, 4, and 8 frames. Adaptive inference keeps <math aria-label="a subscript 0 equals 1"><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></math> for clips of up to 64 frames, then increases it by one as clip length exceeds 64, 128, 256, and 512 frames, up to a maximum of 5, using the same checkpoint.</p></div>
+          <div><h3>Camera refinement (LB2)</h3><p>Each iteration predicts an absolute pose and two fields of view for each frame. Between iterations, LB2 moves the pose partway toward its prediction in <span class="math-inline"><math aria-label="SE(3)"><mi mathvariant="normal">SE</mi><mo>(</mo><mn>3</mn><mo>)</mo></math>,</span> updates both fields of view in log space, and encodes the updated state as a new camera token. The final predictions give the poses and intrinsics.</p></div>
         </div>
       </div>
     </section>
@@ -128,8 +137,8 @@
       <h2 id="results-title">Reconstruction benchmarks.</h2>
       <dl class="benchmark-guide" aria-label="Evaluation datasets">
         <div>
-          <dt>SpatialBench Medium</dt>
-          <dd>The full set contains 129 sequences (8,245&nbsp;images). The continuous-video subset contains 98 sequences (6,810&nbsp;images).</dd>
+          <dt>SpatialBench Continuous</dt>
+          <dd>98 continuous video sequences (6,810&nbsp;images) from the Medium split, excluding 31 discontinuous multi-view sequences. Results on the full 129-sequence set are reported in the paper's appendix.</dd>
         </div>
         <div>
           <dt>ClassicBench</dt>
@@ -140,67 +149,80 @@
           <dd>The Video Reconstruction Benchmark combines 12 public datasets with two self-collected datasets. It contains 207 sequences of 20–200 frames each (18,452&nbsp;images).</dd>
         </div>
       </dl>
-      <div class="table-note" id="benchmark-ranking-note">
-        <p>Both LoFT rows use the same checkpoint. The default uses the fixed training radius <var>a</var><sub>0</sub>&nbsp;=&nbsp;1. The adaptive radius depends only on clip length <var>N</var>.</p>
-        <p>AbsRel and δ<sub>1.03</sub> measure depth accuracy, AUC@3 and AUC@30 measure camera pose accuracy, and ATE measures trajectory error. Each sequence has equal weight.</p>
-        <p><strong>Bold</strong> and <u>underlining</u> mark the best and second-best ranked results per column. Public VGGT-Ω (512&nbsp;px, gray) is excluded from ranking due to author-reported potential data contamination. Retrained VGGT-Ω (416&nbsp;px) is the author-recommended benchmark checkpoint.</p>
-      </div>
-      <h3 class="benchmark-caption" id="benchmark-caption-1">Table 2. Quantitative results on SpatialBench Medium.</h3>
+      <p class="benchmark-note" id="ranking-note"><strong>Bold</strong> and <u>underlined</u> values indicate the best and second-best ranked results. Public VGGT-<math aria-label="Omega"><mi mathvariant="normal">Ω</mi></math> is shown in gray for reference and excluded from ranking, following the paper's evaluation protocol. Both LoFT settings use the same checkpoint.</p>
+      <h3 class="benchmark-caption" id="benchmark-caption-1">Table 2. Quantitative results on SpatialBench Continuous and ClassicBench.</h3>
+      <p class="table-hint">Scroll horizontally to compare all metrics →</p>
       <div class="table-scroll benchmark-scroll" role="region" tabindex="0" aria-labelledby="benchmark-caption-1">
-        <table class="benchmark-table" id="benchmark-table-1" aria-labelledby="benchmark-caption-1" aria-describedby="benchmark-ranking-note">
-          <colgroup><col></colgroup><colgroup span="5"></colgroup><colgroup span="5"></colgroup>
+        <table class="benchmark-table" id="benchmark-table-1" aria-labelledby="benchmark-caption-1" aria-describedby="ranking-note">
+          <colgroup><col class="method-column"></colgroup><colgroup span="5"></colgroup><colgroup span="5"></colgroup>
           <thead>
-            <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="5">SpatialBench Full</th><th scope="colgroup" colspan="5">SpatialBench Continuous</th></tr>
-            <tr><th scope="col">AbsRel ↓</th><th scope="col">δ<sub>1.03</sub> ↑</th><th scope="col">AUC@3 ↑</th><th scope="col">AUC@30 ↑</th><th scope="col">ATE ↓</th><th scope="col">AbsRel ↓</th><th scope="col">δ<sub>1.03</sub> ↑</th><th scope="col">AUC@3 ↑</th><th scope="col">AUC@30 ↑</th><th scope="col">ATE ↓</th></tr>
+            <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="5">SpatialBench Continuous</th><th scope="colgroup" colspan="5">ClassicBench</th></tr>
+            <tr><th scope="col" aria-label="AbsRel, lower is better">AbsRel ↓</th><th scope="col" aria-label="delta subscript 1.03, higher is better">δ<sub>1.03</sub> ↑</th><th scope="col" aria-label="AUC@3, higher is better">AUC@3 ↑</th><th scope="col" aria-label="AUC@30, higher is better">AUC@30 ↑</th><th scope="col" aria-label="ATE, lower is better">ATE ↓</th><th scope="col" aria-label="AbsRel, lower is better">AbsRel ↓</th><th scope="col" aria-label="delta subscript 1.03, higher is better">δ<sub>1.03</sub> ↑</th><th scope="col" aria-label="AUC@3, higher is better">AUC@3 ↑</th><th scope="col" aria-label="AUC@30, higher is better">AUC@30 ↑</th><th scope="col" aria-label="ATE, lower is better">ATE ↓</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">MapAnything</th><td>0.1450</td><td>0.3504</td><td>0.1964</td><td>0.6285</td><td>1.6331</td><td>0.1772</td><td>0.2854</td><td>0.1710</td><td>0.5808</td><td>1.8061</td></tr>
-            <tr><th scope="row">VGGT</th><td>0.1273</td><td>0.4968</td><td>0.3854</td><td>0.7066</td><td>0.6003</td><td>0.1552</td><td>0.4617</td><td>0.3776</td><td>0.6806</td><td>0.4108</td></tr>
-            <tr><th scope="row">4RC</th><td>0.0875</td><td>0.6130</td><td>0.4242</td><td>0.7570</td><td>0.9581</td><td>0.1073</td><td>0.5494</td><td>0.3696</td><td>0.7207</td><td>0.8225</td></tr>
-            <tr><th scope="row">π<sup>3</sup></th><td>0.0843</td><td>0.5692</td><td>0.3969</td><td>0.7759</td><td>0.6019</td><td>0.1019</td><td>0.5217</td><td>0.3591</td><td>0.7538</td><td>0.3680</td></tr>
-            <tr><th scope="row">DA3-Giant</th><td>0.0851</td><td>0.5865</td><td>0.4866</td><td>0.7978</td><td>0.8733</td><td>0.1033</td><td>0.5359</td><td>0.4328</td><td>0.7670</td><td>0.7690</td></tr>
-            <tr><th scope="row">DVLT</th><td>0.1184</td><td>0.5674</td><td>0.4716</td><td>0.8158</td><td><strong>0.4011</strong></td><td>0.1452</td><td>0.5200</td><td>0.4587</td><td>0.7930</td><td><u>0.1987</u></td></tr>
-            <tr><th scope="row">Solv3R</th><td>0.1240</td><td>0.5542</td><td><u>0.4901</u></td><td>0.8118</td><td>0.4742</td><td>0.1523</td><td>0.5031</td><td><strong>0.4798</strong></td><td>0.7890</td><td>0.2106</td></tr>
-            <tr><th scope="row">Retrained VGGT-Ω</th><td>0.0936</td><td>0.6197</td><td><strong>0.5082</strong></td><td>0.8254</td><td><u>0.4483</u></td><td>0.1136</td><td>0.5722</td><td>0.4738</td><td>0.8079</td><td>0.2305</td></tr>
-            <tr class="unranked"><th scope="row">Public VGGT-Ω</th><td>0.0661</td><td>0.6272</td><td>0.4894</td><td>0.8208</td><td>0.5513</td><td>0.0779</td><td>0.5802</td><td>0.4552</td><td>0.8001</td><td>0.2291</td></tr>
-            <tr class="ours"><th scope="row">LoFT (default, <var>a</var><sub>0</sub>&nbsp;=&nbsp;1)</th><td><strong>0.0637</strong></td><td><u>0.6959</u></td><td>0.4767</td><td><u>0.8341</u></td><td>0.5041</td><td><strong>0.0734</strong></td><td><u>0.6765</u></td><td>0.4757</td><td><u>0.8342</u></td><td>0.2131</td></tr>
-            <tr class="ours"><th scope="row">LoFT (adaptive <var>a</var><sub>0</sub>)</th><td><u>0.0649</u></td><td><strong>0.6981</strong></td><td>0.4797</td><td><strong>0.8351</strong></td><td>0.4803</td><td><u>0.0750</u></td><td><strong>0.6788</strong></td><td><u>0.4787</u></td><td><strong>0.8345</strong></td><td><strong>0.1927</strong></td></tr>
+            <tr><th scope="row">MapAnything</th><td>0.1772</td><td>0.2854</td><td>0.1710</td><td>0.5808</td><td>1.8061</td><td>0.1739</td><td>0.3522</td><td>0.1171</td><td>0.5539</td><td>3.7913</td></tr>
+            <tr><th scope="row">VGGT</th><td>0.1552</td><td>0.4617</td><td>0.3776</td><td>0.6806</td><td>0.4108</td><td>0.1713</td><td>0.3770</td><td>0.2300</td><td>0.6599</td><td>0.9471</td></tr>
+            <tr><th scope="row">4RC</th><td>0.1073</td><td>0.5494</td><td>0.3696</td><td>0.7207</td><td>0.8225</td><td>0.1852</td><td>0.4532</td><td>0.2706</td><td>0.7004</td><td>1.3776</td></tr>
+            <tr><th scope="row">π<sup>3</sup></th><td>0.1019</td><td>0.5217</td><td>0.3591</td><td>0.7538</td><td>0.3680</td><td>0.1536</td><td>0.4856</td><td>0.2499</td><td>0.6795</td><td>1.0273</td></tr>
+            <tr><th scope="row">DA3-Giant</th><td>0.1033</td><td>0.5359</td><td>0.4328</td><td>0.7670</td><td>0.7690</td><td>0.1566</td><td>0.4690</td><td>0.2758</td><td>0.6999</td><td>0.8492</td></tr>
+            <tr><th scope="row">DVLT</th><td>0.1452</td><td>0.5200</td><td>0.4587</td><td>0.7930</td><td><u>0.1987</u></td><td>0.1599</td><td>0.4638</td><td>0.2877</td><td>0.7123</td><td><u>0.3381</u></td></tr>
+            <tr><th scope="row">Solv3R</th><td>0.1523</td><td>0.5031</td><td><strong>0.4798</strong></td><td>0.7890</td><td>0.2106</td><td>0.1520</td><td>0.4671</td><td>0.3100</td><td>0.7368</td><td><strong>0.3203</strong></td></tr>
+            <tr><th scope="row">Retrained VGGT-<math aria-label="Omega"><mi mathvariant="normal">Ω</mi></math></th><td>0.1136</td><td>0.5722</td><td>0.4738</td><td>0.8079</td><td>0.2305</td><td>0.1427</td><td>0.4930</td><td>0.3112</td><td>0.7397</td><td>0.4052</td></tr>
+            <tr class="unranked"><th scope="row">Public VGGT-<math aria-label="Omega"><mi mathvariant="normal">Ω</mi></math></th><td>0.0779</td><td>0.5802</td><td>0.4552</td><td>0.8001</td><td>0.2291</td><td>0.0910</td><td>0.6231</td><td>0.3576</td><td>0.7758</td><td>0.3066</td></tr>
+            <tr class="ours"><th scope="row">LoFT (default, <span class="math-inline"><math aria-label="a subscript 0 equals 1"><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></math>)</span></th><td><strong>0.0734</strong></td><td><u>0.6765</u></td><td>0.4757</td><td><u>0.8342</u></td><td>0.2131</td><td><strong>0.1316</strong></td><td><u>0.5464</u></td><td><u>0.3506</u></td><td><u>0.7623</u></td><td>0.5015</td></tr>
+            <tr class="ours"><th scope="row">LoFT (adaptive <span class="math-inline"><math aria-label="a subscript 0"><msub><mi>a</mi><mn>0</mn></msub></math>)</span></th><td><u>0.0746</u></td><td><strong>0.6784</strong></td><td><u>0.4789</u></td><td><strong>0.8349</strong></td><td><strong>0.1927</strong></td><td><u>0.1317</u></td><td><strong>0.5472</strong></td><td><strong>0.3530</strong></td><td><strong>0.7641</strong></td><td>0.3387</td></tr>
           </tbody>
         </table>
       </div>
-      <h3 class="benchmark-caption" id="benchmark-caption-2">Table 3. Quantitative results on ClassicBench and VRBench.</h3>
+      <h3 class="benchmark-caption" id="benchmark-caption-2">Table 3. Quantitative results on VRBench and Pooled.</h3>
+      <p class="benchmark-note pooled-note" id="pooled-note"><strong>Pooled</strong> combines 357 unique continuous sequences (29,414 images): 98 from SpatialBench Continuous, 169 from ClassicBench, and 90 non-overlapping sequences from VRBench.</p>
+      <p class="table-hint">Scroll horizontally to compare all metrics →</p>
       <div class="table-scroll benchmark-scroll" role="region" tabindex="0" aria-labelledby="benchmark-caption-2">
-        <table class="benchmark-table" id="benchmark-table-2" aria-labelledby="benchmark-caption-2" aria-describedby="benchmark-ranking-note">
-          <colgroup><col></colgroup><colgroup span="5"></colgroup><colgroup span="5"></colgroup>
+        <table class="benchmark-table" id="benchmark-table-2" aria-labelledby="benchmark-caption-2" aria-describedby="ranking-note pooled-note">
+          <colgroup><col class="method-column"></colgroup><colgroup span="5"></colgroup><colgroup span="5"></colgroup>
           <thead>
-            <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="5">ClassicBench</th><th scope="colgroup" colspan="5">VRBench</th></tr>
-            <tr><th scope="col">AbsRel ↓</th><th scope="col">δ<sub>1.03</sub> ↑</th><th scope="col">AUC@3 ↑</th><th scope="col">AUC@30 ↑</th><th scope="col">ATE ↓</th><th scope="col">AbsRel ↓</th><th scope="col">δ<sub>1.03</sub> ↑</th><th scope="col">AUC@3 ↑</th><th scope="col">AUC@30 ↑</th><th scope="col">ATE ↓</th></tr>
+            <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="5">VRBench</th><th scope="colgroup" colspan="5">Pooled</th></tr>
+            <tr><th scope="col" aria-label="AbsRel, lower is better">AbsRel ↓</th><th scope="col" aria-label="delta subscript 1.03, higher is better">δ<sub>1.03</sub> ↑</th><th scope="col" aria-label="AUC@3, higher is better">AUC@3 ↑</th><th scope="col" aria-label="AUC@30, higher is better">AUC@30 ↑</th><th scope="col" aria-label="ATE, lower is better">ATE ↓</th><th scope="col" aria-label="AbsRel, lower is better">AbsRel ↓</th><th scope="col" aria-label="delta subscript 1.03, higher is better">δ<sub>1.03</sub> ↑</th><th scope="col" aria-label="AUC@3, higher is better">AUC@3 ↑</th><th scope="col" aria-label="AUC@30, higher is better">AUC@30 ↑</th><th scope="col" aria-label="ATE, lower is better">ATE ↓</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">MapAnything</th><td>0.1739</td><td>0.3522</td><td>0.1171</td><td>0.5539</td><td>3.7913</td><td>0.1421</td><td>0.3231</td><td>0.1141</td><td>0.5859</td><td>1.9336</td></tr>
-            <tr><th scope="row">VGGT</th><td>0.1713</td><td>0.3770</td><td>0.2300</td><td>0.6599</td><td>0.9471</td><td>0.1406</td><td>0.3848</td><td>0.2317</td><td>0.6970</td><td>0.7321</td></tr>
-            <tr><th scope="row">4RC</th><td>0.1852</td><td>0.4532</td><td>0.2706</td><td>0.7004</td><td>1.3776</td><td>0.1157</td><td>0.4972</td><td>0.3546</td><td>0.7719</td><td>1.1361</td></tr>
-            <tr><th scope="row">π<sup>3</sup></th><td>0.1536</td><td>0.4856</td><td>0.2499</td><td>0.6795</td><td>1.0273</td><td>0.1012</td><td>0.4759</td><td>0.2851</td><td>0.7471</td><td>0.6573</td></tr>
-            <tr><th scope="row">DA3-Giant</th><td>0.1566</td><td>0.4690</td><td>0.2758</td><td>0.6999</td><td>0.8492</td><td>0.1093</td><td>0.4741</td><td>0.3393</td><td>0.7775</td><td>0.8503</td></tr>
-            <tr><th scope="row">DVLT</th><td>0.1599</td><td>0.4638</td><td>0.2877</td><td>0.7123</td><td><u>0.3381</u></td><td>0.1238</td><td>0.4514</td><td>0.3263</td><td>0.7936</td><td><u>0.2472</u></td></tr>
-            <tr><th scope="row">Solv3R</th><td>0.1520</td><td>0.4671</td><td>0.3100</td><td>0.7368</td><td><strong>0.3203</strong></td><td>0.1208</td><td>0.4435</td><td>0.3534</td><td>0.8055</td><td>0.2726</td></tr>
-            <tr><th scope="row">Retrained VGGT-Ω</th><td>0.1427</td><td>0.4930</td><td>0.3112</td><td>0.7397</td><td>0.4052</td><td>0.1069</td><td>0.4980</td><td>0.3793</td><td>0.8202</td><td>0.2786</td></tr>
-            <tr class="unranked"><th scope="row">Public VGGT-Ω</th><td>0.0910</td><td>0.6231</td><td>0.3576</td><td>0.7758</td><td>0.3066</td><td>0.0844</td><td>0.5337</td><td>0.3518</td><td>0.8093</td><td>0.2849</td></tr>
-            <tr class="ours"><th scope="row">LoFT (default, <var>a</var><sub>0</sub>&nbsp;=&nbsp;1)</th><td><strong>0.1316</strong></td><td><u>0.5464</u></td><td><u>0.3506</u></td><td><u>0.7623</u></td><td>0.5015</td><td><strong>0.0852</strong></td><td><u>0.5751</u></td><td><u>0.3879</u></td><td><u>0.8271</u></td><td>0.2973</td></tr>
-            <tr class="ours"><th scope="row">LoFT (adaptive <var>a</var><sub>0</sub>)</th><td><u>0.1317</u></td><td><strong>0.5474</strong></td><td><strong>0.3540</strong></td><td><strong>0.7644</strong></td><td>0.3386</td><td><u>0.0855</u></td><td><strong>0.5761</strong></td><td><strong>0.3923</strong></td><td><strong>0.8286</strong></td><td><strong>0.2100</strong></td></tr>
+            <tr><th scope="row">MapAnything</th><td>0.1421</td><td>0.3231</td><td>0.1141</td><td>0.5859</td><td>1.9336</td><td>0.1600</td><td>0.3301</td><td>0.1445</td><td>0.6046</td><td>2.5384</td></tr>
+            <tr><th scope="row">VGGT</th><td>0.1406</td><td>0.3848</td><td>0.2317</td><td>0.6970</td><td>0.7321</td><td>0.1511</td><td>0.4241</td><td>0.2954</td><td>0.7051</td><td>0.7542</td></tr>
+            <tr><th scope="row">4RC</th><td>0.1157</td><td>0.4972</td><td>0.3546</td><td>0.7719</td><td>1.1361</td><td>0.1414</td><td>0.5052</td><td>0.3627</td><td>0.7572</td><td>1.2170</td></tr>
+            <tr><th scope="row">π<sup>3</sup></th><td>0.1012</td><td>0.4759</td><td>0.2851</td><td>0.7471</td><td>0.6573</td><td>0.1207</td><td>0.4993</td><td>0.3223</td><td>0.7450</td><td>0.7154</td></tr>
+            <tr><th scope="row">DA3-Giant</th><td>0.1093</td><td>0.4741</td><td>0.3393</td><td>0.7775</td><td>0.8503</td><td>0.1247</td><td>0.5006</td><td>0.3719</td><td>0.7670</td><td>0.8874</td></tr>
+            <tr><th scope="row">DVLT</th><td>0.1238</td><td>0.4514</td><td>0.3263</td><td>0.7936</td><td><u>0.2472</u></td><td>0.1399</td><td>0.4853</td><td>0.3760</td><td>0.7818</td><td><u>0.2788</u></td></tr>
+            <tr><th scope="row">Solv3R</th><td>0.1208</td><td>0.4435</td><td>0.3534</td><td>0.8055</td><td>0.2726</td><td>0.1370</td><td>0.4786</td><td>0.3988</td><td>0.7925</td><td>0.2932</td></tr>
+            <tr><th scope="row">Retrained VGGT-<math aria-label="Omega"><mi mathvariant="normal">Ω</mi></math></th><td>0.1069</td><td>0.4980</td><td>0.3793</td><td>0.8202</td><td>0.2786</td><td>0.1210</td><td>0.5153</td><td>0.4064</td><td>0.8020</td><td>0.3344</td></tr>
+            <tr class="unranked"><th scope="row">Public VGGT-<math aria-label="Omega"><mi mathvariant="normal">Ω</mi></math></th><td>0.0844</td><td>0.5337</td><td>0.3518</td><td>0.8093</td><td>0.2849</td><td>0.0904</td><td>0.5775</td><td>0.4013</td><td>0.8100</td><td>0.2960</td></tr>
+            <tr class="ours"><th scope="row">LoFT (default, <span class="math-inline"><math aria-label="a subscript 0 equals 1"><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></math>)</span></th><td><u>0.0852</u></td><td><u>0.5751</u></td><td><u>0.3879</u></td><td><u>0.8271</u></td><td>0.2973</td><td><strong>0.1043</strong></td><td><u>0.5830</u></td><td><u>0.4258</u></td><td><u>0.8174</u></td><td>0.3510</td></tr>
+            <tr class="ours"><th scope="row">LoFT (adaptive <span class="math-inline"><math aria-label="a subscript 0"><msub><mi>a</mi><mn>0</mn></msub></math>)</span></th><td><strong>0.0852</strong></td><td><strong>0.5763</strong></td><td><strong>0.3909</strong></td><td><strong>0.8286</strong></td><td><strong>0.2107</strong></td><td><u>0.1046</u></td><td><strong>0.5848</strong></td><td><strong>0.4292</strong></td><td><strong>0.8190</strong></td><td><strong>0.2585</strong></td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section class="demo-section" id="demo" aria-labelledby="demo-title">
       <div class="wrap"><p class="kicker"><span></span>Demo</p><h2 id="demo-title">Interactive point clouds.</h2>
-        <div class="loft-viewer player-card" data-loft-viewer="assets/viewer.js?v=0e3495953a">
+        <div class="loft-viewer player-card" data-loft-viewer="assets/viewer.js?v=ed1fd161b5">
           <div class="lv-stage"><div class="lv-placeholder">
             <button type="button" class="lv-retry player-button">Load point cloud</button>
           </div></div>
         </div>
         <noscript>Enable JavaScript to explore the point clouds.</noscript>
       </div>
+    </section>
+    <section class="wrap citation" id="citation" aria-labelledby="citation-title">
+      <div class="citation-heading">
+        <h2 id="citation-title">BibTeX</h2>
+      </div>
+      <div class="citation-block">
+        <div class="citation-toolbar"><button id="copy-bibtex" type="button" aria-label="Copy BibTeX"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button></div>
+        <pre><code id="bibtex-code">@misc{chen2026loft,
+  title  = {Looped Foundation Transformer for Video Geometry},
+  author = {Chen, Zequn and Zou, Zhengyu and Sun, Xiangyu and Liu, Liu and Zhang, Dingwen and Su, Zhizhong},
+  year   = {2026}
+}</code></pre>
+      </div>
+      <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
     </section>
   </main>
   <footer class="wrap"><a class="brand" href="#top" aria-label="LoFT home"><img src="assets/mark.svg" width="26" height="26" alt="">LoFT</a><a href="#top" class="back-top">Back to top ↑</a></footer>

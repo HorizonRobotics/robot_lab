@@ -59,4 +59,6 @@ python3 loft/data/videos/update_catalog.py
 
 ## 开放资源链接
 
-Paper、Code、Hugging Face 集中在 `index.html` 的 `.resource-row` 中，共用一个 Coming soon 标签。开放资源时，把对应名称改为链接，并将 Coming soon 标签留给仍待发布的条目。全部开放后即可移除状态标签，并将分组的 `aria-labelledby` 改成 `aria-label="Project resources"`。
+Paper、Code、Hugging Face 集中在 `index.html` 的 `.resource-row` 中。Paper 指向同目录的 `loft.pdf`，Code 指向 [HorizonRobotics/LoFT](https://github.com/HorizonRobotics/LoFT)，Hugging Face 暂时标灰禁用。开放 Hugging Face 资源时，将该条目改为实际链接并移除禁用状态。
+
+更新论文时替换 `loft.pdf`；`export_site.py` 会将它包含在发布包中，缺少文件时会报错。作者和机构位于页面顶部，BibTeX 位于页面底部，论文信息变更时请同步更新。

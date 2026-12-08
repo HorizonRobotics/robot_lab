@@ -59,6 +59,61 @@ window.addEventListener("resize", queueNavigation);
 window.addEventListener("load", updateNavigation);
 updateNavigation();
 
+const copyButton = document.querySelector('#copy-bibtex');
+const copyLabel = copyButton.querySelector('span');
+const citationCode = document.querySelector('#bibtex-code');
+const copyStatus = document.querySelector('#copy-status');
+let copyReset;
+let copyInProgress = false;
+
+async function copyCitation(text) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+  } catch {
+    // Local previews or browser permissions may require the legacy copy path.
+  }
+  const previousFocus = document.activeElement;
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.readOnly = true;
+  textarea.tabIndex = -1;
+  textarea.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;';
+  try {
+    document.body.append(textarea);
+    textarea.focus({preventScroll: true});
+    textarea.select();
+    if (!document.execCommand('copy')) throw new Error('Copy unavailable');
+  } finally {
+    textarea.remove();
+    previousFocus?.focus({preventScroll: true});
+  }
+}
+
+copyButton.addEventListener('click', async () => {
+  if (copyInProgress) return;
+  copyInProgress = true;
+  clearTimeout(copyReset);
+  copyButton.setAttribute('aria-busy', 'true');
+  copyStatus.textContent = '';
+  copyStatus.classList.add('visually-hidden');
+  try {
+    await copyCitation(citationCode.textContent);
+    copyLabel.textContent = 'Copied!';
+    copyStatus.textContent = 'BibTeX copied to clipboard.';
+  } catch {
+    copyLabel.textContent = 'Failed';
+    copyStatus.textContent = 'Select the BibTeX text and copy it manually.';
+    copyStatus.classList.remove('visually-hidden');
+  } finally {
+    copyInProgress = false;
+    copyButton.removeAttribute('aria-busy');
+    copyReset = setTimeout(() => { copyLabel.textContent = 'Copy'; }, 2500);
+  }
+});
+
 for (const root of document.querySelectorAll('[data-loft-viewer]')) {
   const button = root.querySelector('button');
   let observer;

@@ -25,6 +25,8 @@ def main():
             raise ValueError(f"Missing or non-local site asset: {url}")
         return path
 
+    files.add(local_asset(site, "loft.pdf"))
+
     videos = site / "data/videos/catalog.js"
     files.add(videos)
     # Hiding a video with whole-line JS comments can leave a trailing array comma.
