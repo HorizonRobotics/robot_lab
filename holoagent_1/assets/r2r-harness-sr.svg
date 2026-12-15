@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="350" viewBox="0 0 1040 350" role="img" aria-labelledby="title description">
+  <title id="title">R2R-CE success rate by harness development round</title>
+  <desc id="description">The same 100 R2R-CE routes are evaluated in each selected round. Success rates for rounds 0 through 9 are 79%, 84%, 82%, 83%, 83%, 80%, 86%, 84%, 89%, and 93%. Human success rates are 94% on the same Rand100 routes (MIP) and 86.4% on discrete R2R (R2R-DE).</desc>
+  <rect width="1040" height="350" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+  <g id="legend">
+    <text x="5" y="22" font-size="16" fill="#132952" font-weight="bold" text-anchor="start">Success Rate (%)</text>
+    <path d="M198 16.5H238" fill="none" stroke="#2252AE" stroke-width="3.5" />
+    <circle cx="218" cy="16.5" r="4.5" fill="#FFFFFF" stroke="#2252AE" stroke-width="2.8"/>
+    <text x="248" y="22" font-size="15.8" fill="#2252AE" font-weight="bold" text-anchor="start">HoloAgent-1 + HoloNav-0</text>
+    <path d="M487 16.5H527" fill="none" stroke="#B21F32" stroke-width="2.1" stroke-dasharray="10 6"/>
+    <text x="537" y="22" font-size="15.8" fill="#B21F32" font-weight="bold" text-anchor="start">Human (R2R-CE, MIP) 94%</text>
+    <path d="M774 16.5H814" fill="none" stroke="#24684D" stroke-width="2.1" stroke-dasharray="4 4"/>
+    <text x="824" y="22" font-size="15.8" fill="#24684D" font-weight="bold" text-anchor="start">Human (R2R-DE) 86.4%</text>
+  </g>
+  <g id="grid">
+    <path d="M44 244H1028" fill="none" stroke="#D7E3F3" stroke-width="1"/>
+    <text x="32" y="249" font-size="14" fill="#415573" font-weight="normal" text-anchor="end">75</text>
+    <path d="M44 208H1028" fill="none" stroke="#D7E3F3" stroke-width="1"/>
+    <text x="32" y="213" font-size="14" fill="#415573" font-weight="normal" text-anchor="end">80</text>
+    <path d="M44 172H1028" fill="none" stroke="#D7E3F3" stroke-width="1"/>
+    <text x="32" y="177" font-size="14" fill="#415573" font-weight="normal" text-anchor="end">85</text>
+    <path d="M44 136H1028" fill="none" stroke="#D7E3F3" stroke-width="1"/>
+    <text x="32" y="141" font-size="14" fill="#415573" font-weight="normal" text-anchor="end">90</text>
+    <path d="M44 100H1028" fill="none" stroke="#D7E3F3" stroke-width="1"/>
+    <text x="32" y="105" font-size="14" fill="#415573" font-weight="normal" text-anchor="end">95</text>
+  </g>
+  <g id="human-references" fill="none" stroke-width="1.9">
+    <path id="mip" d="M44 107.2H1028" stroke="#B21F32" stroke-dasharray="10 6"/>
+    <path id="r2r-de" d="M44 161.92H1028" stroke="#24684D" stroke-dasharray="4 4"/>
+  </g>
+  <g id="changes">
+   <g id="round-0">
+    <path d="M88 256V215.2" fill="none" stroke="#000000" stroke-width="1.05"/>
+    <rect x="4" y="256" width="168" height="46" rx="6" fill="#F0F6FF" stroke="#94B5E3" stroke-width="1.2"/>
+    <text x="88" y="274" font-size="14.5" fill="#2252AE" font-weight="bold" text-anchor="middle">Delegate Route</text>
+    <text x="88" y="292" font-size="13.5" fill="#415573" font-weight="normal" text-anchor="middle">Up to 20 waypoints</text>
+   </g>
+   <g id="round-1">
+    <path d="M184 85V179.2" fill="none" stroke="#000000" stroke-width="1.05"/>
+    <rect x="100" y="39" width="168" height="46" rx="6" fill="#F0F6FF" stroke="#94B5E3" stroke-width="1.2"/>
+    <text x="184" y="57" font-size="14.5" fill="#2252AE" font-weight="bold" text-anchor="middle">Raise Turn Limit</text>
+    <text x="184" y="75" font-size="13.5" fill="#415573" font-weight="normal" text-anchor="middle">40 to 120 turns</text>
+   </g>
+   <g id="round-2">
+    <path d="M280 256V193.6" fill="none" stroke="#000000" stroke-width="1.05"/>
+    <rect x="196" y="256" width="168" height="46" rx="6" fill="#F0F6FF" stroke="#94B5E3" stroke-width="1.2"/>
+    <text x="280" y="274" font-size="14.5" fill="#2252AE" font-weight="bold" text-anchor="middle">Select Waypoints</text>
+    <text x="280" y="292" font-size="13.5" fill="#415573" font-weight="normal" text-anchor="middle">One at a time</text>
+   </g>
+   <g id="round-3">
+    <path d="M376 85V186.4" fill="none" stroke="#000000" stroke-width="1.05"/>
+    <rect x="292" y="39" width="168" height="46" rx="6" fill="#F0F6FF" stroke="#94B5E3" stroke-width="1.2"/>
+    <text x="376" y="57" font-size="14.5" fill="#2252AE" font-weight="bold" text-anchor="middle">Verify Arrival</text>
+    <text x="376" y="75" font-size="13.5" fill="#415573" font-weight="normal" text-anchor="middle">Retrieve route memory</text>
+   </g>
+   <g id="round-4">
+    <path d="M472 256V186.4" fill="none" stroke="#000000" stroke-width="1.05"/>
+    <rect x="388" y="256" width="168" height="46" rx="6" fill="#F0F6FF" stroke="#94B5E3" stroke-width="1.2"/>
+    <text x="472" y="274" font-size="14.5" fill="#2252AE" font-weight="bold" text-anchor="middle">Check Progress</text>
+    <text x="472" y="292" font-size="13.5" fill="#415573" font-weight="normal" text-anchor="middle">Use landmarks</text>
+   </g>
+   <g id="round-5">
+    <path d="M568 85V208" fill="none" stroke="#000000" stroke-width="1.05"/>
+    <rect x="484" y="39" width="168" height="46" rx="6" fill="#F0F6FF" stroke="#94B5E3" stroke-width="1.2"/>
+    <text x="568" y="57" font-size="14.5" fill="#2252AE" font-weight="bold" text-anchor="middle">Shorten Segments</text>
+    <text x="568" y="75" font-size="13.5" fill="#415573" font-weight="normal" text-anchor="middle">Sample prior views</text>
+   </g>
+   <g id="round-6">
+    <path d="M664 256V164.8" fill="none" stroke="#000000" stroke-width="1.05"/>
+    <rect x="580" y="256" width="168" height="46" rx="6" fill="#F0F6FF" stroke="#94B5E3" stroke-width="1.2"/>
+    <text x="664" y="274" font-size="14.5" fill="#2252AE" font-weight="bold" text-anchor="middle">Audit STOP</text>
+    <text x="664" y="292" font-size="13.5" fill="#415573" font-weight="normal" text-anchor="middle">One final waypoint</text>
+   </g>
+   <g id="round-7">
+    <path d="M760 85V179.2" fill="none" stroke="#000000" stroke-width="1.05"/>
+    <rect x="676" y="39" width="168" height="46" rx="6" fill="#F0F6FF" stroke="#94B5E3" stroke-width="1.2"/>
+    <text x="760" y="57" font-size="14.5" fill="#2252AE" font-weight="bold" text-anchor="middle">Test Local Docking</text>
+    <text x="760" y="75" font-size="13.5" fill="#415573" font-weight="normal" text-anchor="middle">Adjust by 0.25–1 m</text>
+   </g>
+   <g id="round-8">
+    <path d="M856 256V143.2" fill="none" stroke="#000000" stroke-width="1.05"/>
+    <rect x="772" y="256" width="168" height="46" rx="6" fill="#F0F6FF" stroke="#94B5E3" stroke-width="1.2"/>
+    <text x="856" y="274" font-size="14.5" fill="#2252AE" font-weight="bold" text-anchor="middle">Switch Planner</text>
+    <text x="856" y="292" font-size="13.5" fill="#415573" font-weight="normal" text-anchor="middle">Sol/high to Astra/high</text>
+   </g>
+   <g id="round-9">
+    <path d="M952 85V114.4" fill="none" stroke="#000000" stroke-width="1.05"/>
+    <rect x="868" y="39" width="168" height="46" rx="6" fill="#F0F6FF" stroke="#94B5E3" stroke-width="1.2"/>
+    <text x="952" y="57" font-size="14.5" fill="#2252AE" font-weight="bold" text-anchor="middle">Tune Reasoning</text>
+    <text x="952" y="75" font-size="13.5" fill="#415573" font-weight="normal" text-anchor="middle">Astra/high to Astra/max</text>
+   </g>
+  </g>
+  <polyline id="trend" points="88,215.2 184,179.2 280,193.6 376,186.4 472,186.4 568,208 664,164.8 760,179.2 856,143.2 952,114.4" fill="none" stroke="#2252AE" stroke-width="3.5" stroke-linejoin="round"/>
+  <g id="results">
+    <circle cx="88" cy="215.2" r="4.4" stroke="#2252AE" fill="#FFFFFF" stroke-width="2.8"/>
+    <text x="98" y="235.2" font-size="15.5" fill="#132952" font-weight="bold" text-anchor="start">79%</text>
+    <circle cx="184" cy="179.2" r="4.4" stroke="#2252AE" fill="#FFFFFF" stroke-width="2.8"/>
+    <text x="194" y="200.2" font-size="15.5" fill="#132952" font-weight="bold" text-anchor="start">84%</text>
+    <circle cx="280" cy="193.6" r="4.4" stroke="#2252AE" fill="#FFFFFF" stroke-width="2.8"/>
+    <rect x="288" y="203.4" width="36" height="15.2" rx="0" fill="#FFFFFF"/>
+    <text x="290" y="216.6" font-size="15.5" fill="#132952" font-weight="bold" text-anchor="start">82%</text>
+    <circle cx="376" cy="186.4" r="4.4" stroke="#2252AE" fill="#FFFFFF" stroke-width="2.8"/>
+    <rect x="384" y="200.2" width="36" height="15.2" rx="0" fill="#FFFFFF"/>
+    <text x="386" y="213.4" font-size="15.5" fill="#132952" font-weight="bold" text-anchor="start">83%</text>
+    <circle cx="472" cy="186.4" r="4.4" stroke="#2252AE" fill="#FFFFFF" stroke-width="2.8"/>
+    <rect x="480" y="200.2" width="36" height="15.2" rx="0" fill="#FFFFFF"/>
+    <text x="482" y="213.4" font-size="15.5" fill="#132952" font-weight="bold" text-anchor="start">83%</text>
+    <circle cx="568" cy="208" r="4.4" stroke="#2252AE" fill="#FFFFFF" stroke-width="2.8"/>
+    <text x="558" y="230" font-size="15.5" fill="#132952" font-weight="bold" text-anchor="end">80%</text>
+    <circle cx="664" cy="164.8" r="4.4" stroke="#2252AE" fill="#FFFFFF" stroke-width="2.8"/>
+    <text x="674" y="154.8" font-size="15.5" fill="#132952" font-weight="bold" text-anchor="start">86%</text>
+    <circle cx="760" cy="179.2" r="4.4" stroke="#2252AE" fill="#FFFFFF" stroke-width="2.8"/>
+    <text x="750" y="200.2" font-size="15.5" fill="#132952" font-weight="bold" text-anchor="end">84%</text>
+    <circle cx="856" cy="143.2" r="4.4" stroke="#2252AE" fill="#FFFFFF" stroke-width="2.8"/>
+    <text x="846" y="132.2" font-size="15.5" fill="#132952" font-weight="bold" text-anchor="end">89%</text>
+    <circle cx="952" cy="114.4" r="5.5" stroke="#2252AE" fill="#2252AE" stroke-width="2.8"/>
+    <text x="964" y="128.4" font-size="18" fill="#2252AE" font-weight="bold" text-anchor="start">93%</text>
+  </g>
+  <g id="rounds">
+    <text x="88" y="324" font-size="14.5" fill="#132952" font-weight="bold" text-anchor="middle">0</text>
+    <text x="184" y="324" font-size="14.5" fill="#132952" font-weight="bold" text-anchor="middle">1</text>
+    <text x="280" y="324" font-size="14.5" fill="#132952" font-weight="bold" text-anchor="middle">2</text>
+    <text x="376" y="324" font-size="14.5" fill="#132952" font-weight="bold" text-anchor="middle">3</text>
+    <text x="472" y="324" font-size="14.5" fill="#132952" font-weight="bold" text-anchor="middle">4</text>
+    <text x="568" y="324" font-size="14.5" fill="#132952" font-weight="bold" text-anchor="middle">5</text>
+    <text x="664" y="324" font-size="14.5" fill="#132952" font-weight="bold" text-anchor="middle">6</text>
+    <text x="760" y="324" font-size="14.5" fill="#132952" font-weight="bold" text-anchor="middle">7</text>
+    <text x="856" y="324" font-size="14.5" fill="#132952" font-weight="bold" text-anchor="middle">8</text>
+    <text x="952" y="324" font-size="14.5" fill="#132952" font-weight="bold" text-anchor="middle">9</text>
+    <text x="520" y="346" font-size="16" fill="#132952" font-weight="bold" text-anchor="middle">RSI Round</text>
+  </g>
+  </g>
+</svg>

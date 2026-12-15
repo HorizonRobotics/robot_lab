@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>HoloAgent-1 | Horizon Robotics</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Page navigation">
+    <a class="brand" href="#top"><img src="assets/horizon-logo.png" width="32" height="32" alt=""><span>Horizon Robotics</span></a>
+    <div class="nav-links"><a href="#architecture">System</a><a href="#evaluation">Simulation</a><a href="#iteration">Harness RSI</a><a href="#real-robots">Real Robots</a><a href="#citation">Citation</a></div>
+  </nav>
+</header>
+<main class="page" id="main">
+  <section class="hero" aria-labelledby="project-title">
+    <div class="hero-copy">
+      <h1 id="project-title">HoloAgent-1</h1>
+      <p class="hero-subtitle">A Unified RUA Framework for Simulation Research and Real-World Deployment</p>
+      <p class="hero-credit">Horizon Robotics HoloAgent Team</p>
+      <div class="actions"><span class="button secondary">Technical Report (Coming Soon)</span><a class="button secondary" href="https://github.com/HorizonRobotics/HoloAgent">Code</a></div>
+    </div>
+    <figure class="hero-visual">
+      <video controls playsinline preload="metadata" width="1280" height="720" poster="assets/overview-holoagent-1-en-clean-laundry.jpg" aria-label="HoloAgent-1 technical overview with English narration and captions"><source src="assets/overview-holoagent-1-en-clean-laundry.mp4" type="video/mp4"></video>
+    </figure>
+  </section>
+
+  <section class="section" aria-labelledby="contributions-title">
+    <div class="section-head"><h2 id="contributions-title">Three Core Contributions</h2></div>
+    <ul class="contributions">
+      <li><strong>Unified RUA Framework</strong><p>One Harness runs navigation and manipulation and uses execution records to refine task control through offline recursive self-improvement (RSI).</p><a class="evidence-link" href="#iteration">Harness RSI ↓</a></li>
+      <li><strong>Heterogeneous Multi-Robot Coordination</strong><p>Subagents execute and recover locally. The main agent uses their feedback to schedule subtasks and verify handoffs.</p><a class="evidence-link" href="#real-robots">Laundry application ↓</a></li>
+      <li><strong>Shared Tool Layer Across Environments</strong><p>The same Harness runs in simulation and on real robots through environment adapters and standardized tool calls and feedback.</p><a class="evidence-link" href="#real-world-tools">Real-world tool stack ↓</a></li>
+    </ul>
+  </section>
+
+  <section class="section" id="architecture">
+    <div class="section-head"><p class="eyebrow">01 / SYSTEM</p><div><h2>System Overview</h2><p>HoloAgent-1 is the first Robot-Use Agent (RUA) framework to unify navigation and manipulation for individual robots and heterogeneous robot teams across simulation and real-world deployment.</p></div></div>
+    <figure class="framework system-figure"><a href="assets/holoagent-1-framework-v4-report.svg"><img src="assets/holoagent-1-framework-v4-report.svg" loading="lazy" alt="HoloAgent-1 architecture: RUA Harness, shared tool layer, and environment adaptation"></a><figcaption><a href="assets/holoagent-1-framework-v4-report.svg">View the full architecture diagram</a></figcaption></figure>
+  </section>
+
+  <section class="section" id="evaluation">
+    <div class="section-head"><p class="eyebrow">02 / SIMULATION</p><h2>Navigation and Manipulation</h2></div>
+    <ul class="score-grid" aria-label="Benchmark highlights">
+      <li><a href="#navigation">R2R-CE Rand100</a><strong>93.00% SR</strong><small>Development set · 71.08% SPL</small><p class="score-baseline">Human reference: 94.00% SR<br>Standalone HoloNav-0: 68.00% SR</p></li>
+      <li><a href="#navigation">HM3D-OVON-120</a><strong>70.83% SR</strong><small>0.25 m threshold · 44.74% SPL</small><p class="score-baseline">Standalone HoloNav-0: 41.67% SR</p></li>
+      <li><a href="#manipulation">RoboDojo · 210-Episode Subset</a><strong>54.91 PS</strong><small>Hybrid Execution · 48.50% SR</small><p class="score-baseline">Standalone HWM-0 (same post-trained checkpoint): 50.22 PS · 43.50% SR</p></li>
+    </ul>
+    <div class="episode" id="navigation">
+      <h3>Navigation: HoloNav-1</h3>
+      <p class="episode-lead">HoloNav-1 pairs the HoloNav-0 waypoint policy with the HoloAgent-1 Harness. The Harness can check progress, backtrack, and adjust the route instead of leaving the next move to the waypoint policy alone.</p>
+      <div class="media-grid two">
+        <figure class="media"><video controls playsinline muted preload="none" poster="assets/r2r-review.png" aria-label="R2R-CE route-following replay"><source src="assets/HoloNav-1_R2R-1139_multiview_white-v1.mp4" type="video/mp4"></video><figcaption>R2R-CE route following</figcaption></figure>
+        <figure class="media"><video controls playsinline muted preload="none" poster="assets/ovon-review.png" aria-label="HM3D-OVON object-search replay"><source src="assets/HoloNav-1_OVON-100_dresser.mp4" type="video/mp4"></video><figcaption>HM3D-OVON object search</figcaption></figure>
+      </div>
+      <details class="results-details">
+        <summary>Full navigation comparisons · Tables 2–3</summary>
+        <div class="results-body">
+      <div class="paired-nav-results">
+      <div class="final-results" id="report-table-2">
+        <p class="table-caption" id="caption-2"><strong>Table 2.</strong> R2R-CE Rand100 with a discrete R2R-DE human reference (SPL from Gu et al. [45]). <strong>Bold</strong> and <u>underlining</u> mark the top two agent scores. Dashes denote unused models or unreported values.</p>
+        <div class="navigation-results-scroll" tabindex="0" role="region" aria-labelledby="caption-2">
+          <table class="results navigation-results" aria-labelledby="caption-2">
+            <thead>
+              <tr><th scope="col">Method</th><th scope="col">LLM/VLM</th><th scope="col">VLA/WAM</th><th scope="col">SR (%) ↑</th><th scope="col">SPL (%) ↑</th><th scope="col">NE (m) ↓</th><th scope="col">OSR (%) ↑</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Human (R2R-DE) [44]</th><td>—</td><td>—</td><td>86.40</td><td>76.00</td><td>1.61</td><td>90.20</td></tr>
+              <tr><th scope="row">Human (R2R-CE, MIP) [42, 43]</th><td>—</td><td>—</td><td>94.00</td><td>80.80</td><td>—</td><td>—</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="row">HarnessVLN [46]</th><td>GPT-5.5</td><td>—</td><td>58.00</td><td>35.80</td><td>4.24</td><td>77.00</td></tr>
+              <tr><th scope="row">AgenticNav [15]</th><td>Gemini 3.7 Flash</td><td>—</td><td>76.00</td><td>66.50</td><td>3.48</td><td>78.00</td></tr>
+              <tr><th scope="row">Astra direct navigation [47]</th><td>GPT-6 Astra (ultra)</td><td>—</td><td>81.30</td><td>71.50</td><td>2.90</td><td>83.70</td></tr>
+              <tr><th scope="row">NavGPT-3 [40]</th><td>GPT-6 Astra</td><td>NavGPT VLA (8B)</td><td>82.00</td><td>69.12</td><td>3.34</td><td>84.00</td></tr>
+              <tr><th scope="row">NavGPT-3 [40]</th><td>GPT-6 Astra</td><td>—</td><td>83.00</td><td>69.04</td><td>2.55</td><td>87.00</td></tr>
+              <tr><th scope="row">ScoutNav [48]</th><td>GPT-6 Astra (max)<br>Qwen3.8-27B (scout)</td><td>—</td><td>86.00</td><td>66.10</td><td>2.80</td><td>88.00</td></tr>
+              <tr><th scope="row">MIP Minimal [42]</th><td>Fable-5.1</td><td>—</td><td>83.00</td><td>71.25</td><td>2.70</td><td>86.70</td></tr>
+              <tr><th scope="row">MIP Hybrid + SLAM [42]</th><td>Opus-5.5</td><td>—</td><td>88.00</td><td>75.38</td><td>2.09</td><td>91.70</td></tr>
+              <tr><th scope="row">MIP Minimal [43]</th><td>Fable-5.2</td><td>—</td><td>88.30</td><td>78.21</td><td>2.45</td><td>90.30</td></tr>
+              <tr><th scope="row">NavRSI [16]</th><td>GPT-6.2 Sol</td><td>—</td><td>89.00</td><td><strong>78.90</strong></td><td>2.18</td><td><strong>94.30</strong></td></tr>
+              <tr><th scope="row">NavRSI [16]</th><td>GPT-6.2 Astra</td><td>—</td><td><u>91.70</u></td><td><u>78.30</u></td><td><u>1.92</u></td><td><u>93.00</u></td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="row">HoloNav-0</th><td>—</td><td>HoloNav-0 (4B)</td><td>68.00</td><td>61.58</td><td>4.93</td><td>70.00</td></tr>
+              <tr><th scope="row">HoloAgent-1 + HoloNav-0</th><td>GPT-6.2 Sol (high)</td><td>HoloNav-0 (4B)</td><td>86.00</td><td>69.53</td><td>3.55</td><td>86.00</td></tr>
+              <tr><th scope="row">HoloAgent-1 + HoloNav-0</th><td>GPT-6.2 Astra (high)</td><td>HoloNav-0 (4B)</td><td>89.00</td><td>70.78</td><td>1.99</td><td>89.00</td></tr>
+              <tr><th scope="row">HoloAgent-1 + HoloNav-0</th><td>GPT-6.2 Astra (max)</td><td>HoloNav-0 (4B)</td><td><strong>93.00</strong></td><td>71.08</td><td><strong>1.65</strong></td><td><u>93.00</u></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="final-results" id="report-table-3">
+        <p class="table-caption" id="caption-3"><strong>Table 3.</strong> HM3D-OVON-120. Both thresholds use the top participant by SR at 1 m. Sol/xhigh allows 50 local waypoints. See Table 2 and the navigation protocols appendix in the technical report.</p>
+        <div class="navigation-results-scroll" tabindex="0" role="region" aria-labelledby="caption-3">
+          <table class="results navigation-results" aria-labelledby="caption-3">
+            <thead>
+              <tr><td colspan="4"></td><th scope="colgroup" colspan="2">&lt;1 m</th><th scope="colgroup" colspan="2">&lt;0.25 m</th></tr>
+              <tr><th scope="col">Method</th><th scope="col">LLM/VLM</th><th scope="col">VLA/WAM</th><th scope="col">Budget</th><th scope="col">SR (%) ↑</th><th scope="col">SPL (%) ↑</th><th scope="col">SR (%) ↑</th><th scope="col">SPL (%) ↑</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Human (our study)</th><td>—</td><td>—</td><td>500 steps, 600 s</td><td>71.67</td><td>40.62</td><td>53.33</td><td>30.67</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="row">MTU3D [11]</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>40.80</td><td>12.10</td></tr>
+              <tr><th scope="row">SoftNav [50]</th><td>—</td><td>SoftNav (3B)</td><td>500 steps</td><td>—</td><td>—</td><td>66.70</td><td>25.70</td></tr>
+              <tr><th scope="row">OmniNav (slow + CoT) [51]</th><td>—</td><td>OmniNav (3B)</td><td>500 steps</td><td>59.20</td><td>33.20</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">AstraNav-Memory [52]</th><td>—</td><td>AstraNav-Memory (3B)</td><td>500 steps</td><td>62.50</td><td>34.90</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">HarnessVLN [46, 49]</th><td>GPT-5.6 Terra</td><td>—</td><td>3,600 s</td><td>53.33</td><td>29.41</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">SuperNav [49]</th><td>GPT-5.6 Terra (high)</td><td>—</td><td>3,600 s</td><td>73.33</td><td>41.05</td><td>68.33</td><td>38.37</td></tr>
+              <tr><th scope="row">SuperNav-1.5 [39]</th><td>GPT-5.6 Terra</td><td>—</td><td>500 steps</td><td><u>78.33</u></td><td>43.54</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">SuperNav-1.5 [39]</th><td>GPT-5.6 Terra</td><td>—</td><td>3,600 s</td><td><strong>80.00</strong></td><td>43.17</td><td>—</td><td>—</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="row">HoloNav-0</th><td>—</td><td>HoloNav-0 (4B)</td><td>500 steps, 600 s</td><td>59.17</td><td>33.84</td><td>41.67</td><td>24.63</td></tr>
+              <tr><th scope="row">HoloAgent-1 + HoloNav-0</th><td>GPT-6.2 Astra (xhigh)</td><td>HoloNav-0 (4B)</td><td>500 steps, 600 s</td><td>75.83</td><td><u>46.27</u></td><td><u>70.00</u></td><td><u>42.84</u></td></tr>
+              <tr><th scope="row">HoloAgent-1 + HoloNav-0</th><td>GPT-6.2 Sol (xhigh)</td><td>HoloNav-0 (4B)</td><td>500 steps, 600 s</td><td>76.67</td><td><strong>47.69</strong></td><td><strong>70.83</strong></td><td><strong>44.74</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </div>
+          <p class="note">SR: success rate. SPL: success weighted by path length. NE: navigation error. OSR: oracle success rate.</p>
+        </div>
+      </details>
+    </div>
+    <div class="episode" id="manipulation">
+      <h3>Manipulation: HoloAgent-1 + HWM-0</h3>
+      <p class="episode-lead">On the 210-episode RoboDojo subset, HoloAgent-1 uses <strong>Hybrid Execution</strong>: the Harness calls HWM-0 as well as perception and motion tools. With the same post-trained checkpoint, it gains <strong>4.69 PS</strong> and <strong>5.00 percentage points in SR</strong> over standalone HWM-0.</p>
+      <div class="manipulation-scorecard">
+        <h4>RoboDojo · Subset Evaluation</h4>
+        <p>210 episodes · Same post-trained HWM-0 checkpoint</p>
+        <table class="results" aria-label="Mean RoboDojo results on the 210-episode subset">
+          <thead><tr><th scope="col">Method</th><th scope="col">PS</th><th scope="col">SR</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Standalone HWM-0</th><td>50.22</td><td>43.50%</td></tr>
+            <tr><th scope="row">HoloAgent-1 + HWM-0 (Hybrid Execution)</th><td><strong>54.91</strong></td><td><strong>48.50%</strong></td></tr>
+          </tbody>
+        </table>
+        <p class="note">PS: progress score · SR: success rate</p>
+      </div>
+      <details class="results-details manipulation-method">
+        <summary>Manipulation framework · Policy Delegation and Hybrid Execution</summary>
+        <figure class="framework results-body"><img src="assets/manipulation-framework.svg" loading="lazy" alt="HoloAgent-1 manipulation framework"></figure>
+      </details>
+      <details class="results-details">
+        <summary>Full RoboDojo subset results by task category</summary>
+        <div class="results-body">
+      <div class="final-results" id="report-table-4">
+        <p class="table-caption" id="caption-4"><strong>Table 4.</strong> RoboDojo subset (210 episodes, first five per task). Each result cell reports PS / SR (%). Missing runs count as zero. Both HoloAgent-1 rows use Hybrid Execution.</p>
+        <div class="navigation-results-scroll" tabindex="0" role="region" aria-labelledby="caption-4">
+          <table class="results navigation-results" aria-labelledby="caption-4">
+            <thead>
+              <tr><th scope="col">Method</th><th scope="col">LLM/VLM</th><th scope="col">VLA/WAM</th><th scope="col">Generalization</th><th scope="col">Precision</th><th scope="col">Long-Horizon</th><th scope="col">Memory</th><th scope="col">Open</th><th scope="col"><strong>Mean</strong></th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">ICL (1×) [53]</th><td>GPT-6 Astra (max)</td><td>—</td><td>34.92 / 28.33</td><td>28.62 / 15.00</td><td>41.37 / 20.00</td><td>73.67 / 70.00</td><td>17.63 / 15.00</td><td>39.24 / 29.67</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="row">Standalone</th><td>—</td><td rowspan="2">HWM-0<br>(mid-trained)</td><td>41.17 / 33.33</td><td>26.13 / 20.00</td><td>34.13 / 20.00</td><td>37.67 / 36.67</td><td>22.88 / 17.50</td><td>32.39 / 25.50</td></tr>
+              <tr><th scope="row">HoloAgent-1</th><td>GPT-6 Astra (medium)</td><td>43.42 / 35.00</td><td>31.88 / 25.00</td><td>43.88 / 22.50</td><td>70.00 / 70.00</td><td>50.75 / 45.00</td><td>47.98 / 39.50</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="row">Standalone</th><td>—</td><td rowspan="2">HWM-0<br>(post-trained)</td><td>52.17 / 45.00</td><td>39.63 / 32.50</td><td>59.13 / 47.50</td><td>70.67 / 70.00</td><td>29.50 / 22.50</td><td>50.22 / 43.50</td></tr>
+              <tr><th scope="row">HoloAgent-1</th><td>GPT-6 Astra (medium)</td><td>57.67 / 50.00</td><td>33.13 / 25.00</td><td>62.25 / 50.00</td><td>70.00 / 70.00</td><td>51.50 / 47.50</td><td>54.91 / 48.50</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note"><em>Note.</em> Following RoboDojo [12], we weight all five dimensions equally for every method, including GPT-6-Astra + ICL [53].</p>
+        <p class="note">With the mid-trained checkpoint, Hybrid Execution gains 15.59 PS and 14.00 percentage points in SR over standalone HWM-0. With the post-trained checkpoint, it exceeds ICL on both metrics in four categories and matches its SR in Memory.</p>
+      </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section split-feature" id="iteration">
+    <div class="section-head"><p class="eyebrow">03 / ITERATION</p><h2>Offline Harness RSI</h2><p>Execution records reveal where task control breaks down. On R2R-CE Rand100, revising the Harness raised success from <strong>80% to 86%</strong> with the planner and reasoning effort held fixed. Changing the planner and reasoning effort then raised success to <strong>93%</strong>.</p></div>
+    <figure class="framework"><img src="assets/r2r-harness-sr.svg" loading="lazy" alt="Success rate across ten selected rounds of offline Harness RSI"><figcaption>Selected offline RSI rounds on R2R-CE Rand100</figcaption></figure>
+  </section>
+
+  <section class="section" id="real-robots" aria-labelledby="real-robots-title">
+    <div class="split-feature">
+    <div class="section-head">
+      <p class="eyebrow">04 / REAL ROBOTS</p><h2 id="real-robots-title">Heterogeneous Multi-Robot Coordination</h2>
+      <p>In the laundry workflow, the Harness coordinates two humanoid robots, one wheeled dual-arm robot, and two fixed dual-arm stations across <strong>15 interdependent subtasks</strong>. The main agent uses subagent feedback to confirm handoffs and schedule independent work in parallel.</p>
+      <ol class="laundry-steps" aria-label="Laundry workflow roles by robot type">
+        <li><strong>A humanoid robot</strong> receives the laundry bag and places it on the handoff table.</li>
+        <li><strong>The wheeled dual-arm robot</strong> collects the laundry, loads the washer, and delivers the clean laundry to the assigned station.</li>
+        <li><strong>The fixed dual-arm station</strong> folds the garments.</li>
+      </ol>
+    </div>
+    <figure class="framework"><img src="assets/laundry-three-robot-types.gif" width="576" height="337" loading="lazy" alt="A humanoid robot receives laundry, a wheeled dual-arm robot loads the washer, and a fixed dual-arm station folds garments."><figcaption>Humanoid: laundry intake → Wheeled dual-arm robot: washer loading → Fixed dual-arm station: garment folding</figcaption></figure>
+    </div>
+    <div class="episode" id="real-world-tools" aria-labelledby="real-world-tools-title">
+    <div class="section-head"><h3 id="real-world-tools-title">Real-World Tool Stack</h3><p>Real robots estimate pose and obstacles from sensor data. LiDAR and stereo localization use the same pose interface, so the navigation tools can switch backends without changing how the Harness submits goals or receives feedback. The stack also includes obstacle avoidance, HoloBrain-0.5 for manipulation, and HoloMotion-2 or native interfaces for motion control.</p></div>
+    <div class="media-grid two">
+      <figure><video controls playsinline preload="none" width="1280" height="720" poster="assets/slam-lidar-restored-opening.jpg" aria-label="LiDAR-based mapping and localization"><source src="assets/slam-lidar-opening-5x.mp4" type="video/mp4"></video><figcaption>LiDAR-based mapping and localization</figcaption></figure>
+      <figure><video controls playsinline preload="none" width="1280" height="720" poster="assets/slam-vision-path-only.jpg" aria-label="Stereo localization, depth estimation, and traversable area"><source src="assets/slam-vision-4x.mp4" type="video/mp4"></video><figcaption>Stereo localization, depth estimation, and traversable area</figcaption></figure>
+    </div>
+    </div>
+  </section>
+
+  <section class="section" id="citation" aria-labelledby="citation-title">
+    <div class="section-head"><p class="eyebrow">REFERENCE</p><div><h2 id="citation-title">Citation</h2><p>If you use HoloAgent-1 in your research, please cite our technical report.</p></div></div>
+    <div class="citation-card">
+      <div class="citation-toolbar"><span id="citation-status" aria-live="polite">BibTeX</span><button class="button secondary" id="copy-citation" type="button">Copy BibTeX</button></div>
+      <pre tabindex="0"><code id="bibtex-code">@techreport{zhou2026holoagent1,
+  title       = {HoloAgent-1 Technical Report},
+  author      = {Xiaolin Zhou and Tingyang Xiao and Pengna Li and Jialiang Han and Boyang Yu and Zhijie Ni and Liu Liu and Yucheng Wang and Zhizhong Su},
+  institution = {Horizon Robotics},
+  year        = {2026}
+}</code></pre>
+    </div>
+  </section>
+</main>
+<script>
+  document.getElementById('copy-citation').addEventListener('click', async () => {
+    const citation = document.getElementById('bibtex-code');
+    const status = document.getElementById('citation-status');
+    try {
+      await navigator.clipboard.writeText(citation.textContent);
+      status.textContent = 'Copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(citation);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      status.textContent = 'Selected for copying';
+    }
+  });
+</script>
+</body>
+</html>

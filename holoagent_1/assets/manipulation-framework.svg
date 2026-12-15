@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="624" viewBox="0 0 1200 624" role="img" aria-labelledby="title"><title id="title">HoloAgent-1 + HWM-0 for manipulation</title>
+<rect x="0" y="0" width="1200" height="624" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.55"/>
+<g id="manipulation-planner">
+<rect x="21" y="10" width="206" height="100" rx="10" fill="#F0F6FF" stroke="#94B5E3" stroke-width="1.65"/>
+<g transform="translate(30.50 29.50) scale(0.90625)" stroke="#2252AE" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10" cy="10" r="5" /><path d="M2 26v-3a8 7 0 0 1 16 0v3ZM18 5h12v12h-6l-4 4v-4h-2zM21 9h6m-6 4h4" />
+</g>
+<text x="67.5" y="50.655791190864605" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19.58" fill="#2252AE" text-anchor="start">User Instruction</text>
+<text x="124" y="85" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" fill="#415573" text-anchor="middle">Manipulation goal</text>
+<rect x="258" y="5" width="939" height="159" rx="10" fill="#E6F0FF" stroke="#94B5E3" stroke-width="1.65"/>
+<text x="274" y="38" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" fill="#2252AE" text-anchor="start">Per-Robot Execution Loop</text>
+<path d="M581 19L581 41" stroke="#94B5E3" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="598" y="38" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" fill="#415573" text-anchor="start">Manipulation with HWM-0</text>
+<rect x="271" y="55" width="216" height="94" rx="8" fill="#FFFFFF" stroke="#94B5E3" stroke-width="1.35"/>
+<g transform="translate(280.21 71.50) scale(0.78125)" stroke="#2252AE" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="5" y="5" width="22" height="24" rx="3" /><rect x="11" y="2" width="10" height="6" rx="2" fill="white" /><path d="m9 14 2 2 4-5m2 3h6M9 22l2 2 4-5m2 3h6" />
+</g>
+<text x="312.2125" y="90.29" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.5" fill="#132952" text-anchor="start">Understand &amp; Plan</text>
+<text x="379.0" y="124" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17.5" fill="#415573" text-anchor="middle">Plan or revise subtasks</text>
+<rect x="508" y="55" width="260" height="94" rx="8" fill="#FFFFFF" stroke="#94B5E3" stroke-width="1.35"/>
+<g transform="translate(516.00 71.50) scale(0.78125)" stroke="#2252AE" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M27 3a8 8 0 0 0-10 10L4 24a3.4 3.4 0 0 0 5 5l11-13A8 8 0 0 0 30 6l-6 6-4-4 5-5Z" />
+</g>
+<text x="548.0" y="90.08972641166959" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17.91" fill="#132952" text-anchor="start">Schedule &amp; Invoke Tools</text>
+<text x="638.0" y="124" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17.5" fill="#415573" text-anchor="middle">Call manipulation tools</text>
+<path d="M487 101 L501.0 101.0" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M508 101 L501.0 105.06 L501.0 96.94 Z" stroke="#000000" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" fill="#000000"/>
+<rect x="789" y="55" width="208" height="94" rx="8" fill="#FFFFFF" stroke="#94B5E3" stroke-width="1.35"/>
+<g transform="translate(797.85 71.50) scale(0.78125)" stroke="#2252AE" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="3" width="19" height="24" rx="3" /><path d="M8 9h10M8 14h5M8 19h3M25 23l5 6" /><circle cx="20" cy="19" r="6.5" />
+</g>
+<text x="829.8546875" y="90.29" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.5" fill="#132952" text-anchor="start">Inspect Execution</text>
+<text x="893.0" y="124" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17.5" fill="#415573" text-anchor="middle">Check subtask outcome</text>
+<path d="M768 101 L782.0 101.0" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M789 101 L782.0 105.06 L782.0 96.94 Z" stroke="#000000" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" fill="#000000"/>
+<rect x="1018" y="55" width="166" height="94" rx="8" fill="#FFFFFF" stroke="#94B5E3" stroke-width="1.35"/>
+<g transform="translate(1028.47 71.50) scale(0.78125)" stroke="#2252AE" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 13a12 12 0 0 1 22-4l2 4m0-8v8h-8m8 6a12 12 0 0 1-22 4l-2-4m0 8v-8h8" /><path d="m12 16 3 3 5-6" />
+</g>
+<text x="1060.47021484375" y="90.29" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.5" fill="#132952" text-anchor="start">Task Control</text>
+<text x="1101.0" y="124" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17.5" fill="#415573" text-anchor="middle">Choose next step</text>
+<path d="M997 101 L1011.0 101.0" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M1018 101 L1011.0 105.06 L1011.0 96.94 Z" stroke="#000000" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" fill="#000000"/>
+<path d="M227 60 L249.0 60.0" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M258 60 L249.0 65.22 L249.0 54.78 Z" stroke="#000000" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" fill="#000000"/>
+</g>
+<g id="manipulation-tools">
+<rect x="21" y="207" width="914" height="284" rx="10" fill="#F0F8F3" stroke="#A3CABB" stroke-width="1.65"/>
+<text x="37" y="240" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" fill="#24684D" text-anchor="start">Shared Tool Layer</text>
+<rect x="948" y="207" width="249" height="284" rx="10" fill="#E6F0FF" stroke="#94B5E3" stroke-width="1.65"/>
+<text x="964" y="240" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" fill="#2252AE" text-anchor="start">Task Control</text>
+<path d="M1101 164 L1101.0 198.0" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M1101 207 L1095.78 198.0 L1106.22 198.0 Z" stroke="#000000" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" fill="#000000"/>
+<rect x="323" y="255" width="293" height="221" rx="8" fill="#FFFFFF" stroke="#A3CABB" stroke-width="1.35"/>
+<g transform="translate(335.00 270.00) scale(0.87500)" stroke="#24684D" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 11V4h7m12 0h7v7M3 21v7h7m12 0h7v-7M4 16q12-16 24 0-12 16-24 0Z" /><circle cx="16" cy="16" r="4" />
+</g>
+<text x="370" y="291" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17.85" fill="#24684D" text-anchor="start">Observation and Perception</text>
+<path d="M336 311L603 311" stroke="#A3CABB" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="36" y="255" width="274" height="221" rx="8" fill="#FFFFFF" stroke="#A3CABB" stroke-width="1.35"/>
+<g transform="translate(48.00 270.00) scale(0.87500)" stroke="#24684D" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3" width="29" height="26" rx="3" /><path d="M2 10h28M6 6.5h.3M10 6.5h.3M11 15l-5 4.5 5 4.5M21 15l5 4.5-5 4.5M18 14l-4 11" /></g>
+<text x="83" y="291" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.5" fill="#24684D" text-anchor="start">Code as Policy</text>
+<path d="M49 311L297 311" stroke="#A3CABB" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="629" y="255" width="292" height="221" rx="8" fill="#FFFFFF" stroke="#A3CABB" stroke-width="1.35"/>
+<g transform="translate(641.00 270.00) scale(0.87500)" stroke="#24684D" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 28h18M6 28v-5h12v5M9 22l-4-9m6-2 4 12M10 7l10-3 2 5-10 5M23 9l3 5m-4 2 8-3m-8 3-1 5 3 2m6-10v6l-2 1" /><circle cx="8" cy="10" r="4" />
+</g>
+<text x="676" y="291" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.5" fill="#24684D" text-anchor="start">Manipulation</text>
+<path d="M642 311L908 311" stroke="#A3CABB" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="962" y="255" width="221" height="221" rx="8" fill="#FFFFFF" stroke="#94B5E3" stroke-width="1.35"/>
+<g transform="translate(974.00 270.00) scale(0.87500)" stroke="#2252AE" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 13a12 12 0 0 1 22-4l2 4m0-8v8h-8m8 6a12 12 0 0 1-22 4l-2-4m0 8v-8h8" /><path d="m12 16 3 3 5-6" />
+</g>
+<text x="1009" y="291" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.5" fill="#2252AE" text-anchor="start">Subtask Outcome</text>
+<path d="M975 311L1170 311" stroke="#94B5E3" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="49" y="335" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.5" fill="#132952" text-anchor="start">Generate new tools</text>
+<text x="49" y="361" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17.8" fill="#415573" text-anchor="start">Compute approach poses</text>
+<text x="49" y="381" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17.8" fill="#415573" text-anchor="start">from the target position</text>
+<text x="49" y="410" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.5" fill="#132952" text-anchor="start">Compose existing tools</text>
+<text x="49" y="436" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17.8" fill="#415573" text-anchor="start">Combine perception, motion,</text>
+<text x="49" y="456" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17.8" fill="#415573" text-anchor="start">and policy calls</text>
+<text x="336" y="335" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.5" fill="#132952" text-anchor="start">Capture the scene</text>
+<text x="336" y="361" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17.8" fill="#415573" text-anchor="start">capture_scene</text>
+<text x="336" y="410" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.5" fill="#132952" text-anchor="start">Locate the target</text>
+<text x="336" y="436" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17.8" fill="#415573" text-anchor="start">object_grounding</text>
+<text x="642" y="335" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.5" fill="#132952" text-anchor="start">Delegate to HWM-0</text>
+<text x="642" y="361" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17.8" fill="#415573" text-anchor="start">Predict an action chunk</text>
+<text x="642" y="391" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.5" fill="#132952" text-anchor="start">Control arms and grippers</text>
+<text x="642" y="414" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17.8" fill="#415573" text-anchor="start">move_to</text>
+<text x="642" y="437" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17.8" fill="#415573" text-anchor="start">grasp, release</text>
+<text x="642" y="460" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17.8" fill="#415573" text-anchor="start">home_return</text>
+<text x="975" y="335" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.5" fill="#132952" text-anchor="start">Success</text>
+<text x="975" y="357" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17.6" fill="#415573" text-anchor="start">Select the next subtask</text>
+<text x="975" y="389" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.5" fill="#132952" text-anchor="start">Retry</text>
+<text x="975" y="411" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17.6" fill="#415573" text-anchor="start">Adjust and repeat</text>
+<text x="975" y="443" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.5" fill="#132952" text-anchor="start">Skip</text>
+<text x="975" y="465" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17.6" fill="#415573" text-anchor="start">Log failure at retry limit</text>
+<path d="M336 390L603 390" stroke="#A3CABB" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M49 390L297 390" stroke="#A3CABB" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M642 370L908 370" stroke="#A3CABB" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M638 164 L638.0 198.0" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M638 207 L632.78 198.0 L643.22 198.0 Z" stroke="#000000" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" fill="#000000"/>
+<text x="650" y="191" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17.5" fill="#000000" text-anchor="start">Tool calls</text>
+</g>
+<g id="handoff">
+<rect x="21" y="532" width="914" height="87" rx="10" fill="#F0F6FF" stroke="#94B5E3" stroke-width="1.65"/>
+<rect x="948" y="532" width="249" height="87" rx="10" fill="#F0F6FF" stroke="#94B5E3" stroke-width="1.65"/>
+<g transform="translate(34.00 556.00) scale(1.18750)" stroke="#2252AE" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="2" y="4" width="28" height="20" rx="3" /><path d="M6 15h5l3-6 4 10 3-6h5M16 24v5m-6 0h12" />
+</g>
+<text x="86" y="566" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#2252AE" text-anchor="start">Tool feedback</text>
+<text x="86" y="597" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18.5" fill="#415573" text-anchor="start">Updated camera views, arm and gripper states, motion summaries, and execution receipts.</text>
+<g transform="translate(1004.06 544.00) scale(0.93750)" stroke="#2252AE" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="m16 2 12 5v8c0 7-6 12-12 15C10 27 4 22 4 15V7Zm-6 14 4 4 8-9" />
+</g>
+<text x="1043.062890625" y="566.48" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#2252AE" text-anchor="start">End Task</text>
+<text x="1072.5" y="588" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17.3" fill="#415573" text-anchor="middle">No feasible subtask remains</text>
+<text x="1072.5" y="608" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17.3" fill="#415573" text-anchor="middle">or the budget is exhausted</text>
+<path d="M477 491 L477.0 523.0" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M477 532 L471.78 523.0 L482.22 523.0 Z" stroke="#000000" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" fill="#000000"/>
+<path d="M1072.5 491 L1072.5 523.0" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M1072.5 532 L1067.28 523.0 L1077.72 523.0 Z" stroke="#000000" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" fill="#000000"/>
+<path d="M21 575 L4 575 L4 142 L249.0 142.0" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="7 6"/>
+<path d="M258 142 L249.0 147.22 L249.0 136.78 Z" stroke="#000000" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" fill="#000000"/>
+<rect x="36.962500000000006" y="130.3" width="188.075" height="23.400000000000002" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.55"/>
+<text x="131" y="148.03" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#000000" text-anchor="middle">Execution evidence</text>
+</g>
+</svg>

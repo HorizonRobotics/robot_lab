@@ -1,0 +1,408 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1024" viewBox="0 56 1640 1024" role="img" aria-labelledby="title desc" lang="en"><title id="title">HoloAgent-1 architecture</title><desc id="desc">The three robot subagents illustrate a team that can include additional robot types. The main agent tracks subtask dependencies and delegates subtasks to robot subagents and receives capabilities and progress. Each robot plans, invokes local tools, inspects execution evidence and decides how to proceed. Memory Interaction tools build and update spatial and task memory and retrieve relevant context for the execution loop. The shared tool layer supports programs that define new tools and compose existing ones. Environment adapters connect the tools to simulation and real-world deployment. Navigation uses Habitat for R2R and OVON. Manipulation uses Isaac Sim for RoboDojo. Offline analysis feeds validated revisions back to the main agent and the shared tool layer.</desc>
+<rect x="0" y="0" width="1640" height="1080" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+<g id="inputs">
+<rect x="24" y="90" width="320" height="66" rx="10" fill="#F0F6FF" stroke="#94B5E3" stroke-width="1.5" />
+<g transform="translate(40 107) scale(1.00000)" stroke="#2252AE" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10" cy="10" r="5" /><path d="M2 26v-3a8 7 0 0 1 16 0v3ZM18 5h12v12h-6l-4 4v-4h-2zM21 9h6m-6 4h4" />
+</g>
+<text x="85" y="117" font-family="Arial, Helvetica, sans-serif" font-size="21.000" font-weight="700" letter-spacing="0" fill="#2252AE" text-anchor="start">User Instruction</text>
+<text x="85" y="140" font-family="Arial, Helvetica, sans-serif" font-size="17.000" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="start">Task goal &amp; workflow</text>
+<rect x="24" y="168" width="320" height="60" rx="10" fill="#F0F6FF" stroke="#94B5E3" stroke-width="1.5" />
+<g transform="translate(39 180) scale(1.06250)" stroke="#2252AE" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9 25H7a6 6 0 0 1-1-12 10 10 0 0 1 19-1 6.7 6.7 0 0 1 0 13h-2M11 15l5 3 5-3m-5 3v8" /><circle cx="10" cy="14" r="2" /><circle cx="22" cy="14" r="2" /><circle cx="16" cy="27" r="2" />
+</g>
+<text x="85" y="192" font-family="Arial, Helvetica, sans-serif" font-size="19.000" font-weight="700" letter-spacing="0" fill="#2252AE" text-anchor="start">Cloud LLM / VLM Services</text>
+<text x="85" y="214" font-family="Arial, Helvetica, sans-serif" font-size="17.000" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="start">Reasoning &amp; visual grounding</text>
+</g>
+<g id="unified-rua-harness">
+<rect x="371" y="75" width="1226" height="494" rx="14" fill="none" stroke="#88A6CF" stroke-width="1.7" stroke-dasharray="7 5" />
+<rect x="389" y="64" width="222" height="22" rx="0" fill="white" stroke="none" stroke-width="1.5" />
+<text x="400" y="81" font-family="Arial, Helvetica, sans-serif" font-size="19.000" font-weight="700" letter-spacing="0" fill="#132952" text-anchor="start">Unified RUA Harness</text>
+<path d="M344 123L376.00 123.00" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M383 123L376.00 127.13L376.00 118.87Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<path d="M345 198L376.00 198.00" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 4" />
+<path d="M382 198L376.00 201.54L376.00 194.46Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<path d="M373 198L351.00 198.00" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 4" />
+<path d="M345 198L351.00 194.46L351.00 201.54Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<g id="main-agent">
+<rect x="383" y="91" width="1202" height="137" rx="12" fill="#E6F0FF" stroke="#94B5E3" stroke-width="1.5" />
+<text x="400" y="121" font-family="Arial, Helvetica, sans-serif" font-size="24.000" font-weight="700" letter-spacing="0" fill="#2252AE" text-anchor="start">Main Agent</text>
+<path d="M546 103V122" stroke="#8CABD3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="561" y="120" font-family="Arial, Helvetica, sans-serif" font-size="17.000" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="start">Team orchestration</text>
+<g id="subtask-dependencies">
+<text x="951" y="119" font-family="Arial, Helvetica, sans-serif" font-size="16.500" font-weight="700" letter-spacing="0" fill="#2252AE" text-anchor="start">Task DAG</text>
+<path d="M1050 113H1062L1076 102H1101M1062 113L1076 124H1101M1117 102H1135L1149 113H1167M1117 124H1135L1149 113" stroke="#000000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<rect x="1038" y="107" width="14" height="12" rx="3" fill="white" stroke="#3163C9" stroke-width="1.75" />
+<rect x="1102" y="96" width="14" height="12" rx="3" fill="white" stroke="#3163C9" stroke-width="1.75" />
+<rect x="1102" y="118" width="14" height="12" rx="3" fill="white" stroke="#3163C9" stroke-width="1.75" />
+<rect x="1167" y="107" width="14" height="12" rx="3" fill="white" stroke="#3163C9" stroke-width="1.75" />
+<path d="M1084 102L1096.00 102.00" stroke="#000000" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M1101 102L1096.00 104.95L1096.00 99.05Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<path d="M1084 124L1096.00 124.00" stroke="#000000" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M1101 124L1096.00 126.95L1096.00 121.05Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<path d="M1150 113L1161.00 113.00" stroke="#000000" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M1166 113L1161.00 115.95L1161.00 110.05Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<text x="1198" y="119" font-family="Arial, Helvetica, sans-serif" font-size="16.400" font-weight="400" letter-spacing="0" fill="#1B3151" text-anchor="start">Parallel subtasks</text>
+<path d="M1334 105V122" stroke="#93B3DC" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="1350" y="119" font-family="Arial, Helvetica, sans-serif" font-size="15.804" font-weight="400" letter-spacing="0" fill="#1B3151" text-anchor="start">Dependency-aware scheduling</text>
+</g>
+<rect x="398" y="135" width="380" height="78" rx="8" fill="white" stroke="#AAC3EA" stroke-width="1.3" />
+<g transform="translate(413 157) scale(1.03125)" stroke="#2252AE" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="5" y="5" width="22" height="24" rx="3" /><rect x="11" y="2" width="10" height="6" rx="2" fill="white" /><path d="m9 14 2 2 4-5m2 3h6M9 22l2 2 4-5m2 3h6" />
+</g>
+<text x="458" y="165" font-family="Arial, Helvetica, sans-serif" font-size="20.000" font-weight="700" letter-spacing="0" fill="#132952" text-anchor="start">Understand &amp; Plan</text>
+<text x="458" y="191" font-family="Arial, Helvetica, sans-serif" font-size="17.000" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="start">Build a task dependency graph</text>
+<path d="M779 174L787.00 174.00" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M793 174L787.00 177.54L787.00 170.46Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<rect x="794" y="135" width="380" height="78" rx="8" fill="white" stroke="#AAC3EA" stroke-width="1.3" />
+<g transform="translate(809 157) scale(1.03125)" stroke="#2252AE" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="11" y="2" width="10" height="7" rx="1.5" /><rect x="2" y="21" width="8" height="8" rx="1.5" /><rect x="22" y="21" width="8" height="8" rx="1.5" /><path d="M16 9v6H6v6m10-6h10v6" />
+</g>
+<text x="854" y="165" font-family="Arial, Helvetica, sans-serif" font-size="20.000" font-weight="700" letter-spacing="0" fill="#132952" text-anchor="start">Orchestrate &amp; Schedule</text>
+<text x="854" y="191" font-family="Arial, Helvetica, sans-serif" font-size="17.000" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="start">Match ready subtasks to robot skills</text>
+<path d="M1175 174L1183.00 174.00" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M1189 174L1183.00 177.54L1183.00 170.46Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<rect x="1190" y="135" width="380" height="78" rx="8" fill="white" stroke="#AAC3EA" stroke-width="1.3" />
+<g transform="translate(1205 157) scale(1.03125)" stroke="#2252AE" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="2" y="4" width="28" height="20" rx="3" /><path d="M6 15h5l3-6 4 10 3-6h5M16 24v5m-6 0h12" />
+</g>
+<text x="1250" y="165" font-family="Arial, Helvetica, sans-serif" font-size="20.000" font-weight="700" letter-spacing="0" fill="#132952" text-anchor="start">Monitor Progress</text>
+<text x="1250" y="191" font-family="Arial, Helvetica, sans-serif" font-size="17.000" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="start">Track progress and robot availability</text>
+</g>
+<g id="robot-team">
+<rect x="383" y="269" width="374" height="114" rx="10" fill="#EFF6FF" stroke="#789FDA" stroke-width="1.8" />
+<path d="M533 229L533.00 260.00" stroke="#000000" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M533 268L528.28 260.00L537.72 260.00Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<path d="M565 268L565.00 237.00" stroke="#000000" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M565 229L569.72 237.00L560.28 237.00Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<text x="521" y="254" font-family="Arial, Helvetica, sans-serif" font-size="16.000" font-weight="700" letter-spacing="0" fill="#000000" text-anchor="end">Subtask</text>
+<text x="577" y="254" font-family="Arial, Helvetica, sans-serif" font-size="15.398" font-weight="700" letter-spacing="0" fill="#000000" text-anchor="start">Capabilities &amp; progress</text>
+<g transform="translate(392 281) scale(1.0)" stroke="#264B86" stroke-width="2.3" fill="#F9FCFF" stroke-linejoin="round" stroke-linecap="round">
+<rect x="39" y="17" width="10" height="10" fill="#90B6EF" /><rect x="31" y="3" width="26" height="18" rx="7" /><rect x="35" y="8" width="18" height="7" fill="#2A5086" rx="3.5" /><path d="M40 11v1m8-1v1" stroke="#B9F5FF" />
+<path d="M26 27q18-8 36 0l-6 21H32Z" /><path d="M35 30h18l-3 7H38Z" fill="#81ACEC" /><rect x="33" y="47" width="22" height="8" rx="3" fill="#87AEE5" /><path d="M33 55h9l-2 13-1 12h-9l2-14Zm22 0h-9l2 13 1 12h9l-2-14Z" /><path d="M31 67h9m8 0h9M31 80l-5 3v2h14v-5Zm26 0 5 3v2H48v-5Z" />
+<g>
+<path d="m29 27-7-3-6 5-3 16 8 2 7-13Z" /><circle cx="17" cy="46" r="4" fill="#83AAE4" /><path d="m14 49-4 12 6 2 5-12ZM10 65l-1 4 4 3 3-5" />
+</g>
+<g transform="translate(88 0) scale(-1 1)">
+<path d="m29 27-7-3-6 5-3 16 8 2 7-13Z" /><circle cx="17" cy="46" r="4" fill="#83AAE4" /><path d="m14 49-4 12 6 2 5-12ZM10 65l-1 4 4 3 3-5" />
+</g>
+</g>
+<text x="492" y="300" font-family="Arial, Helvetica, sans-serif" font-size="22.000" font-weight="700" letter-spacing="0" fill="#2252AE" text-anchor="start">Robot Subagent A</text>
+<text x="492" y="332" font-family="Arial, Helvetica, sans-serif" font-size="18.000" font-weight="700" letter-spacing="0" fill="#132952" text-anchor="start">Humanoid</text>
+<text x="492" y="357" font-family="Arial, Helvetica, sans-serif" font-size="16.800" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="start">Locomotion &amp; manipulation</text>
+<path d="M570 384V401" stroke="#000000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<circle cx="570" cy="400" r="3.7" fill="#000000" />
+<rect x="769" y="269" width="374" height="114" rx="10" fill="#EFF6FF" stroke="#789FDA" stroke-width="1.8" />
+<path d="M919 229L919.00 260.00" stroke="#000000" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M919 268L914.28 260.00L923.72 260.00Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<path d="M951 268L951.00 237.00" stroke="#000000" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M951 229L955.72 237.00L946.28 237.00Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<text x="907" y="254" font-family="Arial, Helvetica, sans-serif" font-size="16.000" font-weight="700" letter-spacing="0" fill="#000000" text-anchor="end">Subtask</text>
+<text x="963" y="254" font-family="Arial, Helvetica, sans-serif" font-size="15.398" font-weight="700" letter-spacing="0" fill="#000000" text-anchor="start">Capabilities &amp; progress</text>
+<g transform="translate(778 281) scale(1.0)" stroke="#264B86" stroke-width="2.3" fill="#F9FCFF" stroke-linejoin="round" stroke-linecap="round">
+<rect x="39" y="17" width="10" height="10" fill="#90B6EF" /><rect x="31" y="3" width="26" height="18" rx="7" /><rect x="35" y="8" width="18" height="7" fill="#2A5086" rx="3.5" /><path d="M40 11v1m8-1v1" stroke="#B9F5FF" />
+<rect x="29" y="24" width="30" height="23" rx="6" /><path d="M35 31h18v7H35ZM38 47h12v18H38Z" fill="#97BCED" /><rect x="18" y="64" width="52" height="16" rx="6" /><rect x="24" y="69" width="40" height="5" fill="#7DACEB" rx="2" /><path d="M24 81h7m26 0h7" stroke-width="7" />
+<g>
+<path d="m32 26-11-6-7 3-3 17 7 2 5-12 9 6Z" /><circle cx="15" cy="41" r="4.4" fill="#88AFE7" /><path d="M12 45l6 13 7-4-7-11ZM18 60l2 5 6-1m-1-9 4 4-1 3" />
+</g>
+<g transform="translate(88 0) scale(-1 1)">
+<path d="m32 26-11-6-7 3-3 17 7 2 5-12 9 6Z" /><circle cx="15" cy="41" r="4.4" fill="#88AFE7" /><path d="M12 45l6 13 7-4-7-11ZM18 60l2 5 6-1m-1-9 4 4-1 3" />
+</g>
+</g>
+<text x="878" y="300" font-family="Arial, Helvetica, sans-serif" font-size="22.000" font-weight="700" letter-spacing="0" fill="#2252AE" text-anchor="start">Robot Subagent B</text>
+<text x="878" y="332" font-family="Arial, Helvetica, sans-serif" font-size="18.000" font-weight="700" letter-spacing="0" fill="#132952" text-anchor="start">Wheeled dual-arm robot</text>
+<text x="878" y="357" font-family="Arial, Helvetica, sans-serif" font-size="16.800" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="start">Navigation &amp; manipulation</text>
+<path d="M956 384V401" stroke="#000000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<circle cx="956" cy="400" r="3.7" fill="#000000" />
+<rect x="1155" y="269" width="374" height="114" rx="10" fill="#EFF6FF" stroke="#789FDA" stroke-width="1.8" />
+<path d="M1305 229L1305.00 260.00" stroke="#000000" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M1305 268L1300.28 260.00L1309.72 260.00Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<path d="M1337 268L1337.00 237.00" stroke="#000000" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M1337 229L1341.72 237.00L1332.28 237.00Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<text x="1293" y="254" font-family="Arial, Helvetica, sans-serif" font-size="16.000" font-weight="700" letter-spacing="0" fill="#000000" text-anchor="end">Subtask</text>
+<text x="1349" y="254" font-family="Arial, Helvetica, sans-serif" font-size="15.398" font-weight="700" letter-spacing="0" fill="#000000" text-anchor="start">Capabilities &amp; progress</text>
+<g transform="translate(1164 281) scale(1.0)" stroke="#264B86" stroke-width="2.3" fill="#F9FCFF" stroke-linejoin="round" stroke-linecap="round">
+<rect x="6" y="71" width="76" height="8" rx="2" fill="#A1C3F1" /><path d="M12 79v6h9v-6m46 0v6h9v-6" />
+<g>
+<path d="M16 71v-9h14v9ZM18 62 7 35l8-5 15 28Z" /><circle cx="12" cy="33" r="6.5" fill="#88AFE7" /><path d="M14 26 31 11l6 7-19 15Z" /><circle cx="34" cy="15" r="5.2" /><path d="m34 21 2 11h7l-4-15M34 34l10-2m-8 3-1 8 3 2m6-11 2 7-2 3" />
+</g>
+<g transform="translate(88 0) scale(-1 1)">
+<path d="M16 71v-9h14v9ZM18 62 7 35l8-5 15 28Z" /><circle cx="12" cy="33" r="6.5" fill="#88AFE7" /><path d="M14 26 31 11l6 7-19 15Z" /><circle cx="34" cy="15" r="5.2" /><path d="m34 21 2 11h7l-4-15M34 34l10-2m-8 3-1 8 3 2m6-11 2 7-2 3" />
+</g>
+</g>
+<text x="1264" y="300" font-family="Arial, Helvetica, sans-serif" font-size="22.000" font-weight="700" letter-spacing="0" fill="#2252AE" text-anchor="start">Robot Subagent C</text>
+<text x="1264" y="332" font-family="Arial, Helvetica, sans-serif" font-size="18.000" font-weight="700" letter-spacing="0" fill="#132952" text-anchor="start">Fixed dual-arm robot</text>
+<text x="1264" y="357" font-family="Arial, Helvetica, sans-serif" font-size="16.800" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="start">Arm &amp; gripper control</text>
+<path d="M1342 384V401" stroke="#000000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<circle cx="1342" cy="400" r="3.7" fill="#000000" />
+<g id="additional-robot-subagents">
+<title>Additional subagents and robot types</title>
+<circle cx="1544" cy="326" r="4.2" fill="#2252AE" />
+<circle cx="1558" cy="326" r="4.2" fill="#2252AE" />
+<circle cx="1572" cy="326" r="4.2" fill="#2252AE" />
+</g>
+</g>
+<g id="local-agent-loop">
+<rect x="383" y="401" width="1202" height="156" rx="11" fill="#E6F0FF" stroke="#94B5E3" stroke-width="1.5" />
+<text x="400" y="430" font-family="Arial, Helvetica, sans-serif" font-size="21.000" font-weight="700" letter-spacing="0" fill="#2252AE" text-anchor="start">Per-Robot Execution Loop</text>
+<rect x="397" y="443" width="280" height="76" rx="8" fill="white" stroke="#A2BFE9" stroke-width="1.3" />
+<g transform="translate(408 455) scale(0.81250)" stroke="#2252AE" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="5" y="5" width="22" height="24" rx="3" /><rect x="11" y="2" width="10" height="6" rx="2" fill="white" /><path d="m9 14 2 2 4-5m2 3h6M9 22l2 2 4-5m2 3h6" />
+</g>
+<text x="442" y="476" font-family="Arial, Helvetica, sans-serif" font-size="18.000" font-weight="700" letter-spacing="0" fill="#132952" text-anchor="start">Understand &amp; Plan</text>
+<text x="537" y="501" font-family="Arial, Helvetica, sans-serif" font-size="16.600" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="middle">Use task and spatial context</text>
+<path d="M678 481L687.00 481.00" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M694 481L687.00 485.13L687.00 476.87Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<rect x="695" y="443" width="280" height="76" rx="8" fill="white" stroke="#A2BFE9" stroke-width="1.3" />
+<g transform="translate(706 455) scale(0.81250)" stroke="#2252AE" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M27 3a8 8 0 0 0-10 10L4 24a3.4 3.4 0 0 0 5 5l11-13A8 8 0 0 0 30 6l-6 6-4-4 5-5Z" />
+</g>
+<text x="740" y="476" font-family="Arial, Helvetica, sans-serif" font-size="18.000" font-weight="700" letter-spacing="0" fill="#132952" text-anchor="start">Schedule &amp; Invoke Tools</text>
+<text x="835" y="501" font-family="Arial, Helvetica, sans-serif" font-size="16.600" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="middle">Select tools for the subtask</text>
+<path d="M976 481L985.00 481.00" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M992 481L985.00 485.13L985.00 476.87Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<rect x="993" y="443" width="280" height="76" rx="8" fill="white" stroke="#A2BFE9" stroke-width="1.3" />
+<g transform="translate(1004 455) scale(0.81250)" stroke="#2252AE" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="3" width="19" height="24" rx="3" /><path d="M8 9h10M8 14h5M8 19h3M25 23l5 6" /><circle cx="20" cy="19" r="6.5" />
+</g>
+<text x="1038" y="476" font-family="Arial, Helvetica, sans-serif" font-size="18.000" font-weight="700" letter-spacing="0" fill="#132952" text-anchor="start">Inspect Execution</text>
+<text x="1133" y="501" font-family="Arial, Helvetica, sans-serif" font-size="16.600" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="middle">Check observations and results</text>
+<path d="M1274 481L1283.00 481.00" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M1290 481L1283.00 485.13L1283.00 476.87Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<rect x="1291" y="443" width="280" height="76" rx="8" fill="white" stroke="#A2BFE9" stroke-width="1.3" />
+<g transform="translate(1302 455) scale(0.81250)" stroke="#2252AE" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 13a12 12 0 0 1 22-4l2 4m0-8v8h-8m8 6a12 12 0 0 1-22 4l-2-4m0 8v-8h8" /><path d="m12 16 3 3 5-6" />
+</g>
+<text x="1336" y="476" font-family="Arial, Helvetica, sans-serif" font-size="18.000" font-weight="700" letter-spacing="0" fill="#132952" text-anchor="start">Task Control</text>
+<text x="1431" y="501" font-family="Arial, Helvetica, sans-serif" font-size="16.600" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="middle">Continue, recover or stop</text>
+<path d="M1431 520V538H835V527" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M835 536L835.00 527.00" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M835 520L839.13 527.00L830.87 527.00Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<rect x="986" y="525" width="296" height="24" rx="0" fill="#E6F0FF" stroke="none" stroke-width="1.5" />
+<text x="1134" y="544" font-family="Arial, Helvetica, sans-serif" font-size="15.800" font-weight="700" letter-spacing="0" fill="#000000" text-anchor="middle">Execution evidence &amp; replanning</text>
+</g>
+</g>
+<g id="memory">
+<rect x="24" y="269" width="320" height="547" rx="12" fill="#FFFAF1" stroke="#E8B366" stroke-width="1.5" />
+<text x="41" y="301" font-family="Arial, Helvetica, sans-serif" font-size="24.000" font-weight="700" letter-spacing="0" fill="#AE591B" text-anchor="start">Memory Layer</text>
+<rect x="37" y="316" width="294" height="246" rx="8" fill="white" stroke="#E6BC7B" stroke-width="1.3" />
+<g transform="translate(50 330) scale(0.90625)" stroke="#AE591B" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="m2 7 9-4 10 4 9-4v22l-9 4-10-4-9 4ZM11 3v10m10 9v7M11 21v4" /><path d="M23 13c0 4-5 9-5 9s-5-5-5-9a5 5 0 1 1 10 0Z" /><circle cx="18" cy="13" r="1.3" />
+</g>
+<text x="89" y="353" font-family="Arial, Helvetica, sans-serif" font-size="20.000" font-weight="700" letter-spacing="0" fill="#AE591B" text-anchor="start">Spatial Memory</text>
+<circle cx="55" cy="379" r="2.5" fill="#C76B22" />
+<text x="66" y="384" font-family="Arial, Helvetica, sans-serif" font-size="16.500" font-weight="400" letter-spacing="0" fill="#1B3151" text-anchor="start">Geometry, topology &amp; occupancy</text>
+<circle cx="55" cy="404" r="2.5" fill="#C76B22" />
+<text x="66" y="409" font-family="Arial, Helvetica, sans-serif" font-size="16.500" font-weight="400" letter-spacing="0" fill="#1B3151" text-anchor="start">Robot pose &amp; localization</text>
+<circle cx="55" cy="429" r="2.5" fill="#C76B22" />
+<text x="66" y="434" font-family="Arial, Helvetica, sans-serif" font-size="16.500" font-weight="400" letter-spacing="0" fill="#1B3151" text-anchor="start">3D semantic map</text>
+<path d="M51 450H316" stroke="#ECD9BE" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="184" y="475" font-family="Arial, Helvetica, sans-serif" font-size="15.366" font-weight="700" letter-spacing="0" fill="#AE591B" text-anchor="middle">Hierarchical multimodal scene graph</text>
+<g transform="translate(62 487) scale(0.87500)" stroke="#C76B22" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="m2 12 14-8 14 8-14 8Zm0 5 14 8 14-8M2 22l14 8 14-8" />
+</g>
+<text x="76" y="541" font-family="Arial, Helvetica, sans-serif" font-size="16.000" font-weight="700" letter-spacing="0" fill="#1B3151" text-anchor="middle">Floor</text>
+<path d="M97 501L122.00 501.00" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M127 501L122.00 503.95L122.00 498.05Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<g transform="translate(134 487) scale(0.87500)" stroke="#C76B22" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 9 16 2l13 7v15l-13 6-13-6Zm13-7v15L3 24m13-7 13 7M7 20v-8l5-2v8" />
+</g>
+<text x="148" y="541" font-family="Arial, Helvetica, sans-serif" font-size="16.000" font-weight="700" letter-spacing="0" fill="#1B3151" text-anchor="middle">Room</text>
+<path d="M169 501L194.00 501.00" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M199 501L194.00 503.95L194.00 498.05Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<g transform="translate(206 487) scale(0.87500)" stroke="#C76B22" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="2" y="8" width="28" height="20" rx="3" /><path d="m9 8 3-4h8l3 4" /><circle cx="16" cy="18" r="6" />
+</g>
+<text x="220" y="541" font-family="Arial, Helvetica, sans-serif" font-size="16.000" font-weight="700" letter-spacing="0" fill="#1B3151" text-anchor="middle">View</text>
+<path d="M241 501L266.00 501.00" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M271 501L266.00 503.95L266.00 498.05Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<g transform="translate(278 487) scale(0.87500)" stroke="#C76B22" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 9 16 2l12 7v14l-12 7-12-7Zm0 0 12 7 12-7m-12 7v14m-6-25 12 7" />
+</g>
+<text x="292" y="541" font-family="Arial, Helvetica, sans-serif" font-size="16.000" font-weight="700" letter-spacing="0" fill="#1B3151" text-anchor="middle">Object</text>
+<rect x="37" y="575" width="294" height="226" rx="8" fill="white" stroke="#E6BC7B" stroke-width="1.3" />
+<g transform="translate(50 590) scale(0.87500)" stroke="#AE591B" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 2h14l6 6v21H6Zm13 0v8h7M11 15h10m-10 5h10m-10 5h6" />
+</g>
+<text x="89" y="612" font-family="Arial, Helvetica, sans-serif" font-size="20.000" font-weight="700" letter-spacing="0" fill="#AE591B" text-anchor="start">Task Memory</text>
+<text x="53" y="646" font-family="Arial, Helvetica, sans-serif" font-size="16.800" font-weight="700" letter-spacing="0" fill="#1B3151" text-anchor="start">Plan state</text>
+<text x="53" y="668" font-family="Arial, Helvetica, sans-serif" font-size="16.000" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="start">Goals, subtasks and progress</text>
+<text x="53" y="701" font-family="Arial, Helvetica, sans-serif" font-size="16.800" font-weight="700" letter-spacing="0" fill="#1B3151" text-anchor="start">Observations</text>
+<text x="53" y="723" font-family="Arial, Helvetica, sans-serif" font-size="16.000" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="start">Sensor data and tool results</text>
+<text x="53" y="756" font-family="Arial, Helvetica, sans-serif" font-size="16.800" font-weight="700" letter-spacing="0" fill="#1B3151" text-anchor="start">Execution history</text>
+<text x="53" y="778" font-family="Arial, Helvetica, sans-serif" font-size="16.000" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="start">Actions, failures and recovery</text>
+<g id="memory-execution-link">
+<path d="M363.5 484 L351.5 484.0" stroke="#000000" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M344 484 L351.5 479.65 L351.5 488.35 Z" stroke="#000000" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" fill="#000000"/>
+<path d="M363.5 484 L375.5 484.0" stroke="#000000" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M383 484 L375.5 488.35 L375.5 479.65 Z" stroke="#000000" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" fill="#000000"/>
+</g>
+</g>
+<g id="shared-tools">
+<path d="M837 558L837.00 594.00" stroke="#000000" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M837 602L832.28 594.00L841.72 594.00Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<text x="824" y="587" font-family="Arial, Helvetica, sans-serif" font-size="17.500" font-weight="700" letter-spacing="0" fill="#000000" text-anchor="end">Tool calls</text>
+<path d="M1134 602L1134.00 566.00" stroke="#000000" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M1134 558L1138.72 566.00L1129.28 566.00Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<text x="1148" y="587" font-family="Arial, Helvetica, sans-serif" font-size="17.500" font-weight="700" letter-spacing="0" fill="#000000" text-anchor="start">Tool feedback</text>
+<rect x="383" y="603" width="1202" height="213" rx="12" fill="#F0F8F3" stroke="#A3CABB" stroke-width="1.5" />
+<text x="400" y="633" font-family="Arial, Helvetica, sans-serif" font-size="23.000" font-weight="700" letter-spacing="0" fill="#24684D" text-anchor="start">Shared Tool Layer</text>
+<g id="tool-memory-interaction">
+<rect x="397" y="645" width="286" height="75" rx="7" fill="white" stroke="#AED2BF" stroke-width="1.2"/>
+<g transform="translate(406 666) scale(1.00000)" stroke="#247366" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="13" cy="6" rx="10" ry="4"/><path d="M3 6v19c0 5 14 5 18 2M23 6v4M3 13c0 2 5 4 10 4M3 20c0 2 5 4 10 4M16 14h13l-3-3m3 3-3 3M29 22H16l3-3m-3 3 3 3"/>
+</g>
+<text x="445" y="669" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.6" fill="#24684D" text-anchor="start">Memory Interaction</text>
+<text x="445" y="691" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#1B3151" text-anchor="start">Build and update memory</text>
+<text x="445" y="710" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#415573" text-anchor="start">Retrieve relevant context</text>
+</g>
+<g id="tool-voice-interaction">
+<rect x="693" y="645" width="286" height="75" rx="7" fill="white" stroke="#AED2BF" stroke-width="1.2"/>
+<g transform="translate(702 666) scale(1.00000)" stroke="#247366" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="11" y="2" width="10" height="19" rx="5" /><path d="M6 14v2a10 10 0 0 0 20 0v-2M16 26v4m-5 0h10" />
+</g>
+<text x="741" y="669" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.6" fill="#24684D" text-anchor="start">Voice Interaction</text>
+<text x="741" y="691" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#1B3151" text-anchor="start">Speech recognition</text>
+<text x="741" y="710" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#415573" text-anchor="start">Speech synthesis</text>
+</g>
+<g id="tool-observation-and-perception">
+<rect x="989" y="645" width="286" height="75" rx="7" fill="white" stroke="#AED2BF" stroke-width="1.2"/>
+<g transform="translate(998 666) scale(1.00000)" stroke="#247366" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 11V4h7m12 0h7v7M3 21v7h7m12 0h7v-7M4 16q12-16 24 0-12 16-24 0Z" /><circle cx="16" cy="16" r="4" />
+</g>
+<text x="1037" y="669" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17.25" fill="#24684D" text-anchor="start">Observation and Perception</text>
+<text x="1037" y="691" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#1B3151" text-anchor="start">Capture and grounding</text>
+<text x="1037" y="710" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#415573" text-anchor="start">Segmentation and mapping</text>
+</g>
+<g id="tool-state-estimation">
+<rect x="1285" y="645" width="286" height="75" rx="7" fill="white" stroke="#AED2BF" stroke-width="1.2"/>
+<g transform="translate(1294 666) scale(1.00000)" stroke="#247366" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="16" cy="16" r="11" /><path d="M16 1v6m0 18v6M1 16h6m18 0h6M12 20l2-6 6-2-2 6Z" />
+</g>
+<text x="1333" y="669" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.6" fill="#24684D" text-anchor="start">State Estimation</text>
+<text x="1333" y="691" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#1B3151" text-anchor="start">LiDAR / visual localization</text>
+<text x="1333" y="710" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#415573" text-anchor="start">Simulation state</text>
+</g>
+<g id="tool-navigation">
+<rect x="397" y="727" width="286" height="75" rx="7" fill="white" stroke="#AED2BF" stroke-width="1.2"/>
+<g transform="translate(406 748) scale(1.00000)" stroke="#247366" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="m3 12 26-9-10 26-4-13Z" /><path d="m15 16 9-9M3 24l5-5m0 10 4-4" />
+</g>
+<text x="445" y="751" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.6" fill="#24684D" text-anchor="start">Navigation</text>
+<text x="445" y="773" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#1B3151" text-anchor="start">HoloNav-0 · MapVLN</text>
+<text x="445" y="792" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#415573" text-anchor="start">Relative motion &amp; backtracking</text>
+</g>
+<g id="tool-manipulation">
+<rect x="693" y="727" width="286" height="75" rx="7" fill="white" stroke="#AED2BF" stroke-width="1.2"/>
+<g transform="translate(702 748) scale(1.00000)" stroke="#247366" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 28h18M6 28v-5h12v5M9 22l-4-9m6-2 4 12M10 7l10-3 2 5-10 5M23 9l3 5m-4 2 8-3m-8 3-1 5 3 2m6-10v6l-2 1" /><circle cx="8" cy="10" r="4" />
+</g>
+<text x="741" y="751" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.6" fill="#24684D" text-anchor="start">Manipulation</text>
+<text x="741" y="773" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#1B3151" text-anchor="start">HoloBrain-0.5 · HWM-0</text>
+<text x="741" y="792" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#415573" text-anchor="start">Arm &amp; gripper tools</text>
+</g>
+<g id="tool-locomotion">
+<rect x="989" y="727" width="286" height="75" rx="7" fill="white" stroke="#AED2BF" stroke-width="1.2"/>
+<g transform="translate(998 748) scale(1.00000)" stroke="#247366" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="21" cy="5" r="3" /><path d="m4 14 6-5 7 2 5 6 7-2m-12-4-5 8 8 4-2 7M3 26l6-1 3-6" />
+</g>
+<text x="1037" y="751" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.6" fill="#24684D" text-anchor="start">Locomotion</text>
+<text x="1037" y="773" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#1B3151" text-anchor="start">HoloMotion-2 · Native control</text>
+<text x="1037" y="792" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#415573" text-anchor="start">Sparse &amp; whole-body tracking</text>
+</g>
+<g id="tool-code-as-policy">
+<rect x="1285" y="727" width="286" height="75" rx="7" fill="white" stroke="#AED2BF" stroke-width="1.2"/>
+<g transform="translate(1294 748)" stroke="#247366" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3" width="29" height="26" rx="3"/><path d="M2 10h28M6 6.5h.3M10 6.5h.3M11 15l-5 4.5 5 4.5M21 15l5 4.5-5 4.5M18 14l-4 11"/></g>
+<text x="1333" y="751" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.6" fill="#24684D" text-anchor="start">Code as Policy</text>
+<text x="1333" y="773" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#1B3151" text-anchor="start">Generate new tools</text>
+<text x="1333" y="792" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#415573" text-anchor="start">Compose existing tools</text>
+</g>
+<g id="memory-interaction-link">
+<path d="M370.5 682.5 L351.5 682.5" stroke="#000000" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M344 682.5 L351.5 678.15 L351.5 686.85 Z" stroke="#000000" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" fill="#000000"/>
+<path d="M370.5 682.5 L389.5 682.5" stroke="#000000" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M397 682.5 L389.5 686.85 L389.5 678.15 Z" stroke="#000000" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" fill="#000000"/>
+</g>
+</g>
+<g id="adapters">
+<path d="M764 817L764.00 847.00" stroke="#000000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M764 854L759.87 847.00L768.13 847.00Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<text x="751" y="841" font-family="Arial, Helvetica, sans-serif" font-size="17.000" font-weight="700" letter-spacing="0" fill="#000000" text-anchor="end">Motion commands</text>
+<path d="M1116 854L1116.00 824.00" stroke="#000000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M1116 817L1120.13 824.00L1111.87 824.00Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<text x="1129" y="841" font-family="Arial, Helvetica, sans-serif" font-size="17.000" font-weight="700" letter-spacing="0" fill="#000000" text-anchor="start">Observations, state &amp; feedback</text>
+<rect x="24" y="855" width="1561" height="101" rx="11" fill="#F6F3FD" stroke="#B6A0DC" stroke-width="1.5" />
+<text x="41" y="885" font-family="Arial, Helvetica, sans-serif" font-size="21.000" font-weight="700" letter-spacing="0" fill="#67439D" text-anchor="start">Environment Adaptation Layer</text>
+<text x="41" y="912" font-family="Arial, Helvetica, sans-serif" font-size="17.000" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="start">Unified observation, state</text>
+<text x="41" y="935" font-family="Arial, Helvetica, sans-serif" font-size="17.000" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="start">and execution interfaces</text>
+<g id="simulation">
+<rect x="383" y="865" width="712" height="81" rx="8" fill="white" stroke="#C7B8E2" stroke-width="1.3" />
+<g transform="translate(397 888) scale(1.06250)" stroke="#67439D" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1.5 25h29M6 25l3-4m17 4-3-4M5 13l11-6 11 6v10l-11 6-11-6Zm0 0 11 6 11-6M16 19v10M5 5h5m-9 4h2m20-5h4" />
+</g>
+<text x="441" y="912" font-family="Arial, Helvetica, sans-serif" font-size="19.000" font-weight="700" letter-spacing="0" fill="#67439D" text-anchor="start">Simulation</text>
+<path d="M556 875V936" stroke="#D8CEE9" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="575" y="886" font-family="Arial, Helvetica, sans-serif" font-size="16.500" font-weight="700" letter-spacing="0" fill="#67439D" text-anchor="start">Task</text>
+<text x="575" y="912" font-family="Arial, Helvetica, sans-serif" font-size="17.000" font-weight="400" letter-spacing="0" fill="#1B3151" text-anchor="start">Navigation</text>
+<text x="575" y="935" font-family="Arial, Helvetica, sans-serif" font-size="17.000" font-weight="400" letter-spacing="0" fill="#1B3151" text-anchor="start">Manipulation</text>
+<text x="746" y="886" font-family="Arial, Helvetica, sans-serif" font-size="16.500" font-weight="700" letter-spacing="0" fill="#67439D" text-anchor="start">Simulator</text>
+<text x="746" y="912" font-family="Arial, Helvetica, sans-serif" font-size="17.000" font-weight="400" letter-spacing="0" fill="#1B3151" text-anchor="start">Habitat</text>
+<text x="746" y="935" font-family="Arial, Helvetica, sans-serif" font-size="17.000" font-weight="400" letter-spacing="0" fill="#1B3151" text-anchor="start">Isaac Sim</text>
+<text x="904" y="886" font-family="Arial, Helvetica, sans-serif" font-size="16.500" font-weight="700" letter-spacing="0" fill="#67439D" text-anchor="start">Benchmarks</text>
+<text x="904" y="912" font-family="Arial, Helvetica, sans-serif" font-size="17.000" font-weight="400" letter-spacing="0" fill="#1B3151" text-anchor="start">R2R, OVON</text>
+<text x="904" y="935" font-family="Arial, Helvetica, sans-serif" font-size="17.000" font-weight="400" letter-spacing="0" fill="#1B3151" text-anchor="start">RoboDojo</text>
+<path d="M574 893H1077" stroke="#D8CEE9" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+</g>
+<g id="real-robots">
+<rect x="1110" y="865" width="461" height="81" rx="8" fill="white" stroke="#C7B8E2" stroke-width="1.3" />
+<g transform="translate(1128 888) scale(1.06250)" stroke="#67439D" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="8" width="26" height="19" rx="6" /><rect x="8" y="13" width="16" height="7" rx="3" /><path d="M13 16v1m6-1v1M16 8V3m-3 0h6M11 24h10" />
+</g>
+<text x="1179" y="891" font-family="Arial, Helvetica, sans-serif" font-size="20.000" font-weight="700" letter-spacing="0" fill="#67439D" text-anchor="start">Real-World Deployment</text>
+<text x="1179" y="915" font-family="Arial, Helvetica, sans-serif" font-size="17.000" font-weight="400" letter-spacing="0" fill="#1B3151" text-anchor="start">Heterogeneous robot platforms</text>
+<text x="1179" y="936" font-family="Arial, Helvetica, sans-serif" font-size="16.500" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="start">Onboard sensing &amp; motion control</text>
+</g>
+</g>
+<g id="offline-rsi">
+<rect x="24" y="982" width="1561" height="81" rx="10" fill="#FFF1F2" stroke="#DB6066" stroke-width="1.5" />
+<text x="41" y="1015" font-family="Arial, Helvetica, sans-serif" font-size="22.000" font-weight="700" letter-spacing="0" fill="#B21F32" text-anchor="start">Offline Harness RSI</text>
+<text x="41" y="1041" font-family="Arial, Helvetica, sans-serif" font-size="16.700" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="start">Recursive self-improvement</text>
+<rect x="383" y="992" width="377" height="61" rx="8" fill="white" stroke="#EA979D" stroke-width="1.3" />
+<g transform="translate(394 1009) scale(0.84375)" stroke="#B21F32" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 2h14l6 6v21H6Zm13 0v8h7M11 15h10m-10 5h10m-10 5h6" />
+</g>
+<text x="430" y="1017" font-family="Arial, Helvetica, sans-serif" font-size="18.500" font-weight="700" letter-spacing="0" fill="#B21F32" text-anchor="start">Analyze Execution Records</text>
+<text x="430" y="1040" font-family="Arial, Helvetica, sans-serif" font-size="16.200" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="start">Inspect trajectories and failure cases</text>
+<path d="M761 1022L780.00 1022.00" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M787 1022L780.00 1026.13L780.00 1017.87Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<rect x="788" y="992" width="377" height="61" rx="8" fill="white" stroke="#EA979D" stroke-width="1.3" />
+<g transform="translate(799 1009) scale(0.84375)" stroke="#B21F32" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 9h14m6 0h6M3 23h6m6 0h14" /><circle cx="20" cy="9" r="3.5" /><circle cx="12" cy="23" r="3.5" />
+</g>
+<text x="835" y="1017" font-family="Arial, Helvetica, sans-serif" font-size="18.500" font-weight="700" letter-spacing="0" fill="#B21F32" text-anchor="start">Refine the Harness</text>
+<text x="835" y="1040" font-family="Arial, Helvetica, sans-serif" font-size="16.200" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="start">Update tools, policies and memory</text>
+<path d="M1166 1022L1185.00 1022.00" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M1192 1022L1185.00 1026.13L1185.00 1017.87Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<rect x="1193" y="992" width="377" height="61" rx="8" fill="white" stroke="#EA979D" stroke-width="1.3" />
+<g transform="translate(1204 1009) scale(0.84375)" stroke="#B21F32" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="m16 2 12 5v8c0 7-6 12-12 15C10 27 4 22 4 15V7Zm-6 14 4 4 8-9" />
+</g>
+<text x="1240" y="1017" font-family="Arial, Helvetica, sans-serif" font-size="18.500" font-weight="700" letter-spacing="0" fill="#B21F32" text-anchor="start">Validate Revisions</text>
+<text x="1240" y="1040" font-family="Arial, Helvetica, sans-serif" font-size="16.200" font-weight="400" letter-spacing="0" fill="#415573" text-anchor="start">Re-evaluate under the same protocol</text>
+<path d="M979 957V970H359V1022H375" stroke="#000000" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 4" />
+<path d="M366 1022L376.00 1022.00" stroke="#000000" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M382 1022L376.00 1025.54L376.00 1018.46Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<path d="M1571 1022H1618V153H1596" stroke="#000000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5" />
+<path d="M1602 153L1593.00 153.00" stroke="#000000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M1586 153L1593.00 148.87L1593.00 157.13Z" stroke="#000000" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" fill="#000000" />
+<g id="rsi-to-shared-tool-layer">
+<circle cx="1618" cy="710" r="2.55" fill="#000000" />
+<path d="M1618 710H1593" stroke="#000000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5" />
+<path d="M1586 710L1593 705.87L1593 714.13Z" stroke="#000000" stroke-width="0.55" stroke-linejoin="round" fill="#000000" />
+</g>
+<g transform="translate(1618 580) rotate(-90)">
+<rect x="-105" y="-12" width="210" height="24" rx="0" fill="white" stroke="none" stroke-width="1.5" />
+<text x="0" y="6" font-family="Arial, Helvetica, sans-serif" font-size="16.500" font-weight="700" letter-spacing="0" fill="#000000" text-anchor="middle">Validated revisions</text>
+</g>
+</g>
+</svg>
