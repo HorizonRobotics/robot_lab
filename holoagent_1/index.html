@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>HoloAgent-1 | Horizon Robotics</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=diagram-layout">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -19,12 +19,12 @@
   <section class="hero" aria-labelledby="project-title">
     <div class="hero-copy">
       <h1 id="project-title">HoloAgent-1</h1>
-      <p class="hero-subtitle">A Unified RUA Framework for Simulation Research and Real-World Deployment</p>
+      <p class="hero-subtitle">A Unified RUA Framework for Navigation, Manipulation, and Multi-Robot Coordination</p>
       <p class="hero-credit">Horizon Robotics HoloAgent Team</p>
-      <div class="actions"><span class="button secondary">Technical Report (Coming Soon)</span><a class="button secondary" href="https://github.com/HorizonRobotics/HoloAgent">Code</a></div>
+      <div class="actions"><a class="button secondary" href="https://github.com/HorizonRobotics/HoloAgent/blob/main/docs/holoagent-1/HoloAgent-1-Technical-Report.pdf">Technical Report</a><a class="button secondary" href="https://github.com/HorizonRobotics/HoloAgent">Code</a></div>
     </div>
     <figure class="hero-visual">
-      <video controls playsinline preload="metadata" width="1280" height="720" poster="assets/overview-holoagent-1-en-clean-laundry.jpg" aria-label="HoloAgent-1 technical overview with English narration and captions"><source src="assets/overview-holoagent-1-en-clean-laundry.mp4" type="video/mp4"></video>
+      <video controls playsinline preload="metadata" width="1280" height="720" poster="assets/overview-holoagent-1-en-clean-laundry.jpg" aria-label="HoloAgent-1 technical overview with English narration and captions"><source src="assets/overview-holoagent-1-en-human-reference.mp4" type="video/mp4"></video>
     </figure>
   </section>
 
@@ -39,19 +39,23 @@
 
   <section class="section" id="architecture">
     <div class="section-head"><p class="eyebrow">01 / SYSTEM</p><div><h2>System Overview</h2><p>HoloAgent-1 is the first Robot-Use Agent (RUA) framework to unify navigation and manipulation for individual robots and heterogeneous robot teams across simulation and real-world deployment.</p></div></div>
-    <figure class="framework system-figure"><a href="assets/holoagent-1-framework-v4-report.svg"><img src="assets/holoagent-1-framework-v4-report.svg" loading="lazy" alt="HoloAgent-1 architecture: RUA Harness, shared tool layer, and environment adaptation"></a><figcaption><a href="assets/holoagent-1-framework-v4-report.svg">View the full architecture diagram</a></figcaption></figure>
+    <figure class="framework diagram"><a href="assets/holoagent-1-framework-v4-report.svg"><img src="assets/holoagent-1-framework-v4-report.svg" width="1640" height="1024" loading="lazy" alt="HoloAgent-1 architecture: RUA Harness, shared tool layer, and environment adaptation"></a></figure>
   </section>
 
   <section class="section" id="evaluation">
     <div class="section-head"><p class="eyebrow">02 / SIMULATION</p><h2>Navigation and Manipulation</h2></div>
     <ul class="score-grid" aria-label="Benchmark highlights">
       <li><a href="#navigation">R2R-CE Rand100</a><strong>93.00% SR</strong><small>Development set · 71.08% SPL</small><p class="score-baseline">Human reference: 94.00% SR<br>Standalone HoloNav-0: 68.00% SR</p></li>
-      <li><a href="#navigation">HM3D-OVON-120</a><strong>70.83% SR</strong><small>0.25 m threshold · 44.74% SPL</small><p class="score-baseline">Standalone HoloNav-0: 41.67% SR</p></li>
-      <li><a href="#manipulation">RoboDojo · 210-Episode Subset</a><strong>54.91 PS</strong><small>Hybrid Execution · 48.50% SR</small><p class="score-baseline">Standalone HWM-0 (same post-trained checkpoint): 50.22 PS · 43.50% SR</p></li>
+      <li><a href="#navigation">HM3D-OVON-120</a><strong>70.83% SR</strong><small>0.25 m threshold · 44.74% SPL</small><p class="score-baseline">Human reference: 53.33% SR<br>Standalone HoloNav-0: 41.67% SR</p></li>
+      <li><a href="#manipulation">RoboDojo · 210-Episode Subset</a><strong>60.18 PS</strong><small>HoloAgent-1 + HWM-0 · 53.33% SR</small><p class="score-baseline">Standalone HWM-0 (same post-trained checkpoint): 50.22 PS · 43.50% SR</p></li>
     </ul>
     <div class="episode" id="navigation">
       <h3>Navigation: HoloNav-1</h3>
       <p class="episode-lead">HoloNav-1 pairs the HoloNav-0 waypoint policy with the HoloAgent-1 Harness. The Harness can check progress, backtrack, and adjust the route instead of leaving the next move to the waypoint policy alone.</p>
+      <details class="results-details">
+        <summary>Navigation framework · HoloNav-1</summary>
+        <figure class="framework diagram diagram-panel results-body"><a href="assets/navigation-framework.svg"><img src="assets/navigation-framework.svg" width="1200" height="624" loading="lazy" alt="HoloNav-1 navigation framework: the RUA Harness uses tool feedback and delegates waypoint selection to HoloNav-0 in Habitat."></a></figure>
+      </details>
       <div class="media-grid two">
         <figure class="media"><video controls playsinline muted preload="none" poster="assets/r2r-review.png" aria-label="R2R-CE route-following replay"><source src="assets/HoloNav-1_R2R-1139_multiview_white-v1.mp4" type="video/mp4"></video><figcaption>R2R-CE route following</figcaption></figure>
         <figure class="media"><video controls playsinline muted preload="none" poster="assets/ovon-review.png" aria-label="HM3D-OVON object-search replay"><source src="assets/HoloNav-1_OVON-100_dresser.mp4" type="video/mp4"></video><figcaption>HM3D-OVON object search</figcaption></figure>
@@ -129,7 +133,7 @@
     </div>
     <div class="episode" id="manipulation">
       <h3>Manipulation: HoloAgent-1 + HWM-0</h3>
-      <p class="episode-lead">On the 210-episode RoboDojo subset, HoloAgent-1 uses <strong>Hybrid Execution</strong>: the Harness calls HWM-0 as well as perception and motion tools. With the same post-trained checkpoint, it gains <strong>4.69 PS</strong> and <strong>5.00 percentage points in SR</strong> over standalone HWM-0.</p>
+      <p class="episode-lead">For each manipulation subtask, the Harness coordinates calls to HWM-0 and perception and motion tools. On the 210-episode RoboDojo subset, HoloAgent-1 raises success from <strong>25.50% to 39.50%</strong> with mid-trained HWM-0 and from <strong>43.50% to 53.33%</strong> with post-trained HWM-0, without changing either checkpoint's weights.</p>
       <div class="manipulation-scorecard">
         <h4>RoboDojo · Subset Evaluation</h4>
         <p>210 episodes · Same post-trained HWM-0 checkpoint</p>
@@ -137,20 +141,21 @@
           <thead><tr><th scope="col">Method</th><th scope="col">PS</th><th scope="col">SR</th></tr></thead>
           <tbody>
             <tr><th scope="row">Standalone HWM-0</th><td>50.22</td><td>43.50%</td></tr>
-            <tr><th scope="row">HoloAgent-1 + HWM-0 (Hybrid Execution)</th><td><strong>54.91</strong></td><td><strong>48.50%</strong></td></tr>
+            <tr><th scope="row">HoloAgent-1 + HWM-0</th><td><strong>60.18</strong></td><td><strong>53.33%</strong></td></tr>
           </tbody>
         </table>
         <p class="note">PS: progress score · SR: success rate</p>
+        <p class="note">Full RoboDojo evaluation results are coming soon.</p>
       </div>
-      <details class="results-details manipulation-method">
-        <summary>Manipulation framework · Policy Delegation and Hybrid Execution</summary>
-        <figure class="framework results-body"><img src="assets/manipulation-framework.svg" loading="lazy" alt="HoloAgent-1 manipulation framework"></figure>
+      <details class="results-details">
+        <summary>Manipulation framework · HWM-0 and tool orchestration</summary>
+        <figure class="framework diagram diagram-panel results-body"><a href="assets/manipulation-framework.svg"><img src="assets/manipulation-framework.svg" width="1200" height="624" loading="lazy" alt="HoloAgent-1 manipulation framework"></a></figure>
       </details>
       <details class="results-details">
         <summary>Full RoboDojo subset results by task category</summary>
         <div class="results-body">
       <div class="final-results" id="report-table-4">
-        <p class="table-caption" id="caption-4"><strong>Table 4.</strong> RoboDojo subset (210 episodes, first five per task). Each result cell reports PS / SR (%). Missing runs count as zero. Both HoloAgent-1 rows use Hybrid Execution.</p>
+        <p class="table-caption" id="caption-4"><strong>Table 4.</strong> RoboDojo subset (210 episodes, first five per task). Each result cell reports PS / SR (%). Missing runs count as zero.</p>
         <div class="navigation-results-scroll" tabindex="0" role="region" aria-labelledby="caption-4">
           <table class="results navigation-results" aria-labelledby="caption-4">
             <thead>
@@ -165,12 +170,12 @@
             </tbody>
             <tbody>
               <tr><th scope="row">Standalone</th><td>—</td><td rowspan="2">HWM-0<br>(post-trained)</td><td>52.17 / 45.00</td><td>39.63 / 32.50</td><td>59.13 / 47.50</td><td>70.67 / 70.00</td><td>29.50 / 22.50</td><td>50.22 / 43.50</td></tr>
-              <tr><th scope="row">HoloAgent-1</th><td>GPT-6 Astra (medium)</td><td>57.67 / 50.00</td><td>33.13 / 25.00</td><td>62.25 / 50.00</td><td>70.00 / 70.00</td><td>51.50 / 47.50</td><td>54.91 / 48.50</td></tr>
+              <tr><th scope="row">HoloAgent-1</th><td>GPT-6 Astra (medium)</td><td>66.08 / 56.67</td><td>51.63 / 47.50</td><td>58.25 / 45.00</td><td>80.17 / 80.00</td><td>44.75 / 37.50</td><td><strong>60.18 / 53.33</strong></td></tr>
             </tbody>
           </table>
         </div>
         <p class="note"><em>Note.</em> Following RoboDojo [12], we weight all five dimensions equally for every method, including GPT-6-Astra + ICL [53].</p>
-        <p class="note">With the mid-trained checkpoint, Hybrid Execution gains 15.59 PS and 14.00 percentage points in SR over standalone HWM-0. With the post-trained checkpoint, it exceeds ICL on both metrics in four categories and matches its SR in Memory.</p>
+        <p class="note">With the mid-trained checkpoint, HoloAgent-1 gains 15.59 PS and 14.00 percentage points in SR over standalone HWM-0. With the post-trained checkpoint, it exceeds ICL on both metrics across all five categories.</p>
       </div>
         </div>
       </details>
@@ -178,7 +183,7 @@
   </section>
 
   <section class="section split-feature" id="iteration">
-    <div class="section-head"><p class="eyebrow">03 / ITERATION</p><h2>Offline Harness RSI</h2><p>Execution records reveal where task control breaks down. On R2R-CE Rand100, revising the Harness raised success from <strong>80% to 86%</strong> with the planner and reasoning effort held fixed. Changing the planner and reasoning effort then raised success to <strong>93%</strong>.</p></div>
+    <div class="section-head"><p class="eyebrow">03 / ITERATION</p><h2>Offline Harness RSI</h2><p>Execution records reveal where task control breaks down. On R2R-CE Rand100, revising the Harness raised success from <strong>80% to 86%</strong> with the model and reasoning effort held fixed. Changing the model and reasoning effort then raised success to <strong>93%</strong>.</p></div>
     <figure class="framework"><img src="assets/r2r-harness-sr.svg" loading="lazy" alt="Success rate across ten selected rounds of offline Harness RSI"><figcaption>Selected offline RSI rounds on R2R-CE Rand100</figcaption></figure>
   </section>
 
@@ -186,20 +191,20 @@
     <div class="split-feature">
     <div class="section-head">
       <p class="eyebrow">04 / REAL ROBOTS</p><h2 id="real-robots-title">Heterogeneous Multi-Robot Coordination</h2>
-      <p>In the laundry workflow, the Harness coordinates two humanoid robots, one wheeled dual-arm robot, and two fixed dual-arm stations across <strong>15 interdependent subtasks</strong>. The main agent uses subagent feedback to confirm handoffs and schedule independent work in parallel.</p>
+      <p>In a real-world laundry application, the Harness coordinates two humanoid robots, one wheeled dual-arm robot, and two fixed dual-arm stations across <strong>15 interdependent subtasks</strong>. The main agent uses subagent feedback to confirm handoffs and schedule independent work in parallel.</p>
       <ol class="laundry-steps" aria-label="Laundry workflow roles by robot type">
         <li><strong>A humanoid robot</strong> receives the laundry bag and places it on the handoff table.</li>
         <li><strong>The wheeled dual-arm robot</strong> collects the laundry, loads the washer, and delivers the clean laundry to the assigned station.</li>
-        <li><strong>The fixed dual-arm station</strong> folds the garments.</li>
+        <li><strong>The assigned fixed dual-arm station</strong> folds the garments.</li>
       </ol>
     </div>
-    <figure class="framework"><img src="assets/laundry-three-robot-types.gif" width="576" height="337" loading="lazy" alt="A humanoid robot receives laundry, a wheeled dual-arm robot loads the washer, and a fixed dual-arm station folds garments."><figcaption>Humanoid: laundry intake → Wheeled dual-arm robot: washer loading → Fixed dual-arm station: garment folding</figcaption></figure>
+    <figure class="framework"><img src="assets/laundry-three-robot-types-motion-review.gif" width="576" height="324" loading="lazy" alt="A humanoid robot receives laundry, a wheeled dual-arm robot transports it and loads the washer, and a fixed dual-arm station folds garments."><figcaption>Humanoid: laundry intake → Wheeled dual-arm robot: transport and washer loading → Fixed dual-arm station: garment folding</figcaption></figure>
     </div>
     <div class="episode" id="real-world-tools" aria-labelledby="real-world-tools-title">
-    <div class="section-head"><h3 id="real-world-tools-title">Real-World Tool Stack</h3><p>Real robots estimate pose and obstacles from sensor data. LiDAR and stereo localization use the same pose interface, so the navigation tools can switch backends without changing how the Harness submits goals or receives feedback. The stack also includes obstacle avoidance, HoloBrain-0.5 for manipulation, and HoloMotion-2 or native interfaces for motion control.</p></div>
+    <div class="section-head"><h3 id="real-world-tools-title">Real-World Tool Stack</h3><p>The Harness accesses real-world capabilities through the shared tool layer. LiDAR and stereo localization expose the same pose interface, so navigation tools can switch backends without changing how the Harness submits goals or receives feedback. The stack also includes obstacle avoidance, HoloBrain-0.5 for manipulation, and HoloMotion-2 or native interfaces for motion control.</p></div>
     <div class="media-grid two">
-      <figure><video controls playsinline preload="none" width="1280" height="720" poster="assets/slam-lidar-restored-opening.jpg" aria-label="LiDAR-based mapping and localization"><source src="assets/slam-lidar-opening-5x.mp4" type="video/mp4"></video><figcaption>LiDAR-based mapping and localization</figcaption></figure>
-      <figure><video controls playsinline preload="none" width="1280" height="720" poster="assets/slam-vision-path-only.jpg" aria-label="Stereo localization, depth estimation, and traversable area"><source src="assets/slam-vision-4x.mp4" type="video/mp4"></video><figcaption>Stereo localization, depth estimation, and traversable area</figcaption></figure>
+      <figure><video controls playsinline preload="none" width="1440" height="760" poster="assets/slam-lidar-layout-review-v2-en.jpg" aria-label="LiDAR-based mapping and localization"><source src="assets/slam-lidar-layout-review-v2-en.mp4" type="video/mp4"></video><figcaption>LiDAR-based mapping and localization</figcaption></figure>
+      <figure><video controls playsinline preload="none" width="1440" height="760" poster="assets/slam-vision-layout-review-v2-en.jpg" aria-label="Stereo localization, depth estimation, and traversable area"><source src="assets/slam-vision-layout-review-v2-en.mp4" type="video/mp4"></video><figcaption>Stereo localization, depth estimation, and traversable area</figcaption></figure>
     </div>
     </div>
   </section>

@@ -65,17 +65,19 @@ video { border-radius: 8px; background: #192636; object-fit: contain; }
 .evidence-link { font-size: .82rem; font-weight: 600; }
 .framework, .media { min-width: 0; }
 .framework img { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
-.system-figure { max-width: 960px; margin-inline: auto; }
-.system-figure a { cursor: zoom-in; }
+.diagram a { display: block; cursor: zoom-in; }
+.diagram-panel { width: min(100%, 866px); margin-inline: auto; }
 .score-grid { margin-bottom: 26px; }
-.score-grid li { padding-block: 14px; }
+.score-grid li { display: flex; flex-direction: column; padding-block: 14px; }
 .score-grid a { font-size: .86rem; font-weight: 600; }
 .score-grid strong { display: block; font: 500 1.67rem/1.15 var(--display); margin-block: 5px 3px; }
 .score-grid small { display: block; color: var(--muted); }
-.score-baseline { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); color: var(--muted); font-size: .79rem; }
+.score-grid small { margin-bottom: 8px; }
+.score-baseline { flex: 1; padding-top: 6px; border-top: 1px solid var(--line); color: var(--muted); font-size: .79rem; }
 .episode + .episode { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
 .episode-lead { margin: 7px 0 15px; color: var(--muted); font-size: .92rem; }
 .media-grid, .split-feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 18px; }
+.results-details + .media-grid { margin-top: 16px; }
 .split-feature { align-items: center; }
 .split-feature .section-head { margin: 0; }
 .split-feature .framework { max-width: 680px; }
@@ -89,8 +91,6 @@ video { border-radius: 8px; background: #192636; object-fit: contain; }
 .manipulation-scorecard .results th:first-child { text-align: left; }
 .manipulation-scorecard .results td { font-variant-numeric: tabular-nums; }
 .manipulation-scorecard tbody tr:last-child { background: #edf4ff; }
-.manipulation-method figure { padding-bottom: 12px; }
-.manipulation-method img { max-height: 330px; object-fit: contain; }
 
 .results-details { margin-top: 19px; border: 1px solid var(--line); border-radius: 8px; }
 .results-details > summary { cursor: pointer; padding: 9px 13px; font-size: .87rem; font-weight: 600; }
