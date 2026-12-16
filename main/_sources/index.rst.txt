@@ -12,6 +12,8 @@ Together with Horizon's computing platform, we wish to empower the future of rob
 News
 --------------------
 
+* `[2026.12] HWM-0 technical report released! <https://horizonrobotics.github.io/HWM/>`__
+
 * `[2026.11] HoloBrain V0.5 released! <../holobrain-0.5/>`__
 
 * [2026.02] HoloBrain V0.0 released!
@@ -97,6 +99,29 @@ HoloBrain
 - **HoloBrain-0**: A foundation model for general embodied manipulation
 
   `Webpage <https://horizonrobotics.github.io/robot_lab/holobrain/>`__ | `Technical Report <https://arxiv.org/pdf/2602.12062>`__
+
+
+HWM
+^^^^^^^^^^^^^^
+
+.. list-table::
+   :widths: 20 80
+   :class: publication-table
+
+   * - .. raw:: html
+
+          <a class="reference external image-reference" href="https://horizonrobotics.github.io/HWM/">
+            <picture class="publication-thumbnail">
+              <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="_static/projects/hwm/hwm-0-hook.webp" />
+              <img alt="HWM-0 project page: a robot lights a bulb" class="publication-thumbnail" src="_static/projects/hwm/hwm-0-hook.jpg" />
+            </picture>
+          </a>
+
+     - **Horizon World Model (HWM)** unifies embodied understanding, world prediction, and action prediction.
+
+- **HWM-0**: Scaling Robot Learning through Unified World Modeling
+
+  `Webpage <https://horizonrobotics.github.io/HWM/>`__ | `Technical Report <https://arxiv.org/pdf/2612.24933>`__ | `Code <https://github.com/HorizonRobotics/HWM>`__
 
 
 Publications
